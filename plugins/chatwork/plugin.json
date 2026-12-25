@@ -1,0 +1,66 @@
+{
+  "manifest": 1,
+  "name": "chatwork",
+  "version": "1.0.0",
+  "engine": ">=0.33.0 <1.0.0",
+  "type": "channel",
+  "license": "AGPL-3.0-only",
+  "defaultEnabled": false,
+  "title": {
+    "zh-CN": "Chatwork",
+    "ja": "Chatwork",
+    "en": "Chatwork"
+  },
+  "description": {
+    "zh-CN": "给助手开一个 Chatwork 账号（机器人账号），员工在和它的私聊或群里用 TO（或“回复”）指定它来提问；定时任务结果、审批和告警发到员工和这个账号的私聊。Chatwork 通过 Webhook 把消息送到知筑，需要一个只给聊天软件用的 HTTPS 地址（ZHIZHU_HOOK_ORIGIN）。",
+    "ja": "アシスタント用の Chatwork アカウント（ボット用アカウント）を用意し、従業員はダイレクトチャットやグループで TO（または返信）でそのアカウントを指定して質問します。定期タスクの結果・承認・アラートはダイレクトチャットに届きます。Chatwork は Webhook でメッセージを送るため、チャットアプリ専用の HTTPS アドレス（ZHIZHU_HOOK_ORIGIN）が必要です。",
+    "en": "Give the assistant its own Chatwork account; employees address it with TO (or Reply) in a direct chat or a group. Task results, approvals and alerts arrive in the direct chat. Chatwork delivers messages by webhook, so 知筑 needs an HTTPS address for chat apps (ZHIZHU_HOOK_ORIGIN)."
+  },
+  "credentials": [
+    {
+      "key": "apiToken",
+      "type": "secret",
+      "required": true,
+      "label": {
+        "zh-CN": "机器人账号的 API Token",
+        "ja": "ボット用アカウントの API トークン",
+        "en": "API token of the bot account"
+      },
+      "help": {
+        "zh-CN": "用机器人账号登录 Chatwork → 右上角菜单 → サービス連携 → API Token。",
+        "ja": "ボット用アカウントでログイン → 右上メニュー → サービス連携 → API Token。",
+        "en": "Sign in as the bot account → top-right menu → Service integration → API Token."
+      }
+    },
+    {
+      "key": "webhookToken",
+      "type": "secret",
+      "required": true,
+      "label": {
+        "zh-CN": "Webhook 令牌",
+        "ja": "Webhook トークン",
+        "en": "Webhook token"
+      },
+      "help": {
+        "zh-CN": "同一处 → Webhook → 新建：URL 填“聊天软件”页面显示的地址，事件选“账号事件”（有人 TO 我）。保存后复制这里的令牌。员工在私聊或群里用 TO（或“回复”）指定机器人账号来提问。",
+        "ja": "同じ画面 → Webhook → 新規作成：URL に「チャットアプリ」画面のアドレスを入れ、イベントは「アカウントイベント」（自分へのメンション）を選びます。保存後のトークンを貼り付けます。従業員はダイレクトチャットやグループで、TO（または返信）でボット用アカウントを指定して質問します。",
+        "en": "Same screen → Webhook → New: set the URL shown on the Chat apps page and choose the account event (mentions of me). Paste the token shown after saving. Employees address the bot account with TO (or Reply) in a direct chat or a group."
+      }
+    },
+    {
+      "key": "groupRoomId",
+      "type": "text",
+      "required": false,
+      "label": {
+        "zh-CN": "推送用的群（room_id，可不填）",
+        "ja": "通知先のグループ（room_id・任意）",
+        "en": "Group for pushes (room_id, optional)"
+      },
+      "help": {
+        "zh-CN": "群聊网址 #!rid 后面的数字。机器人账号要在这个群里。",
+        "ja": "グループチャットの URL の #!rid の後ろの数字。ボット用アカウントが参加している必要があります。",
+        "en": "The number after #!rid in the group's address. The bot account must be a member."
+      }
+    }
+  ]
+}

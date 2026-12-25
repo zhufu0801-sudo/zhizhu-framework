@@ -1,0 +1,189 @@
+{
+  "manifest": 1,
+  "name": "erp",
+  "version": "0.7.3",
+  "engine": ">=0.33.0 <1.0.0",
+  "type": "datasource",
+  "license": "AGPL-3.0-only",
+  "defaultEnabled": false,
+  "title": {
+    "zh-CN": "ERP 连接与扫码",
+    "ja": "ERP 連携とバーコード読み取り",
+    "en": "ERP connector and scanning"
+  },
+  "description": {
+    "zh-CN": "把工厂和仓库的扫码出入库接到企业的 ERP：扫描先存在知筑，再写进 ERP，ERP 暂时连不上也不会丢，恢复后自动补发且不会重复记账。ERP 的物料和库存定时（或由 ERP 推送）同步过来，供页面和助手查询，以 ERP 为准。支持 REST 接口、CSV/Excel 文件交换和只读数据库三种接法；一个 ERP 管多个工厂，或每个工厂各用一个 ERP 都可以。工厂间调拨经审批后执行。",
+    "ja": "工場・倉庫でのバーコードによる入出庫を企業の ERP につなぎます。読み取りはまず知筑に保存してから ERP に書き込むので、ERP が一時的につながらなくても失われず、復旧後に二重計上なしで自動送信します。ERP の品目と在庫は定期的に（または ERP からの通知で）同期され、ページとアシスタントから照会できます（ERP が正）。REST API・CSV/Excel ファイル連携・読み取り専用データベースの 3 方式に対応し、1 つの ERP で複数工場を管理する形も工場ごとに別の ERP を使う形も扱えます。工場間の移動は承認後に実行します。",
+    "en": "Connects barcode scans in factories and warehouses to the company's ERP. Each scan is stored in 知筑 first, then sent to the ERP: nothing is lost while the ERP is down, nothing is booked twice. Items and stock come back from the ERP for the pages and the assistant. REST API, CSV/Excel files or a read-only database; one ERP or one per factory. Transfers need approval."
+  },
+  "resources": [
+    "erp"
+  ],
+  "provides": [
+    "erp_stock"
+  ],
+  "assets": [
+    "index.html",
+    "index.js",
+    "index.css",
+    "scan.html",
+    "scan.js",
+    "scan.css",
+    "zxing.js",
+    "wizard.js",
+    "log-words.js"
+  ],
+  "pages": [
+    {
+      "asset": "index.html",
+      "audience": "member",
+      "title": {
+        "zh-CN": "ERP 与扫码",
+        "ja": "ERP とバーコード",
+        "en": "ERP and scanning"
+      }
+    }
+  ],
+  "tools": [
+    {
+      "name": "erp_stock",
+      "title": {
+        "zh-CN": "查 ERP 库存",
+        "ja": "ERP の在庫を照会",
+        "en": "Look up ERP stock"
+      },
+      "description": "查询从 ERP 同步来的物料和库存。keyword 按物料编码或名称搜索；factory 是工厂编码，只看这个工厂。结果里 qty 是最近一次从 ERP 同步的数量，copiedAt 是同步时间；问某个物料“现在”有多少时把 live 设为 true，向 ERP 实时查询（结果不超过 5 行、ERP 支持时）。库存以 ERP 为准。只返回提问的人有权限看的工厂。",
+      "readOnly": true,
+      "access": "all",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "description": "物料编码或名称的一部分",
+            "maxLength": 60
+          },
+          "factory": {
+            "type": "string",
+            "description": "工厂编码或名称。只在用户明确说了是哪个工厂时才填；没说就不填，查全部工厂",
+            "maxLength": 40
+          },
+          "lowOnly": {
+            "type": "boolean",
+            "description": "只要低于安全库存的物料（问缺料、缺什么货时用）"
+          },
+          "live": {
+            "type": "boolean",
+            "description": "向 ERP 实时查询（结果不超过 5 行时有效）"
+          }
+        }
+      }
+    },
+    {
+      "name": "erp_scans",
+      "title": {
+        "zh-CN": "查扫码记录",
+        "ja": "読み取り記録を照会",
+        "en": "Look up scans"
+      },
+      "description": "查询扫码出入库的记录：谁在哪个工厂、哪个仓库扫了什么，数量、方向（in 入库 / out 出库），以及是否已经写进 ERP。status 可选 pending（等待发送）、synced（已写入 ERP）、failed（失败，需要处理）、manual（需要人工导入 ERP）、exported（已人工导入）、unmapped（条码还没有对应的物料）。factory 是工厂编码，days 是最近几天（默认 7）。",
+      "readOnly": true,
+      "access": "all",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "synced",
+              "failed",
+              "manual",
+              "exported",
+              "unmapped"
+            ]
+          },
+          "factory": {
+            "type": "string",
+            "description": "工厂编码",
+            "maxLength": 40
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 90
+          }
+        }
+      }
+    },
+    {
+      "name": "erp_sync_status",
+      "title": {
+        "zh-CN": "ERP 同步状态",
+        "ja": "ERP 同期の状況",
+        "en": "ERP sync status"
+      },
+      "description": "每个工厂连的是哪个 ERP、最近一次同步是否成功、还有多少扫描记录在等待发送、失败、等人工导入或等条码对照，以及未处理的库存差异数。回答“ERP 同步正常吗”“有没有没传上去的扫码”时用它。",
+      "readOnly": true,
+      "access": "all",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      }
+    },
+    {
+      "name": "erp_transfer",
+      "title": {
+        "zh-CN": "工厂/仓库间调拨",
+        "ja": "工場・倉庫間の移動",
+        "en": "Transfer between warehouses"
+      },
+      "description": "把物料从一个仓库调到另一个仓库（可以跨工厂）：从 from 仓库出库、向 to 仓库入库，两笔都写进 ERP。from、to 是仓库编码（知筑里的，或 ERP 里的），code 是 ERP 物料编码，quantity 是数量，note 是备注。需要审批，批准后才执行。",
+      "readOnly": false,
+      "access": "all",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "ERP 物料编码",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "quantity": {
+            "type": "number",
+            "minimum": 0.0001,
+            "maximum": 1000000000
+          },
+          "from": {
+            "type": "string",
+            "description": "调出仓库编码",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "to": {
+            "type": "string",
+            "description": "调入仓库编码",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "code",
+          "quantity",
+          "from",
+          "to"
+        ]
+      }
+    }
+  ],
+  "schemaVersion": 1
+}

@@ -1,0 +1,22 @@
+{
+  "manifest": 1,
+  "name": "dingtalk",
+  "version": "1.0.0",
+  "engine": ">=0.32.0 <1.0.0",
+  "type": "channel",
+  "license": "AGPL-3.0-only",
+  "defaultEnabled": false,
+  "title": { "zh-CN": "钉钉", "ja": "DingTalk（釘釘）", "en": "DingTalk" },
+  "description": {
+    "zh-CN": "员工在钉钉里直接向助手提问，定时任务结果、审批和告警推送到钉钉。使用钉钉机器人的 Stream 模式，不需要公网地址；可另填一个群机器人地址，把结果推送到群。",
+    "ja": "従業員が DingTalk からアシスタントに直接質問でき、定期タスクの結果・承認・アラートを DingTalk に送ります。DingTalk ロボットの Stream モードを使うため、公開アドレスは不要です。",
+    "en": "Employees ask the assistant directly in DingTalk; scheduled-task results, approvals and alerts are sent to DingTalk. Uses the DingTalk robot's Stream mode, so no public address is needed; add a group robot address to post to a group as well."
+  },
+  "credentials": [
+    { "key": "clientId", "type": "text", "required": true, "label": { "zh-CN": "Client ID（AppKey）", "ja": "Client ID（AppKey）", "en": "Client ID (AppKey)" }, "help": { "zh-CN": "钉钉开发者后台 → 企业内部应用 → 创建应用 → 添加“机器人”能力，消息接收模式选“Stream 模式”，发布后在“凭证与基础信息”复制。", "ja": "DingTalk 開発者コンソール → 社内アプリ → アプリ作成 → 「ロボット」機能を追加し、受信モードに「Stream モード」を選んで公開後、資格情報をコピーします。", "en": "DingTalk developer console → internal app → add the Robot capability, choose Stream mode for receiving messages, publish, then copy the credentials." } },
+    { "key": "clientSecret", "type": "secret", "required": true, "label": { "zh-CN": "Client Secret（AppSecret）", "ja": "Client Secret（AppSecret）", "en": "Client secret (AppSecret)" } },
+    { "key": "robotCode", "type": "text", "required": false, "label": { "zh-CN": "机器人 RobotCode（不填则与 Client ID 相同）", "ja": "RobotCode（空欄なら Client ID と同じ）", "en": "RobotCode (defaults to the Client ID)" } },
+    { "key": "groupWebhook", "type": "secret", "required": false, "label": { "zh-CN": "群机器人地址（可选）", "ja": "グループロボットのアドレス（任意）", "en": "Group robot address (optional)" }, "help": { "zh-CN": "群设置 → 机器人 → 添加自定义机器人，复制以 https://oapi.dingtalk.com/robot/send?access_token= 开头的地址；安全设置建议选“加签”，并把签名密钥填在下一项。", "ja": "グループ設定 → ロボット → カスタムロボットを追加し、https://oapi.dingtalk.com/robot/send?access_token= で始まるアドレスをコピーします。セキュリティは「署名」を推奨し、鍵を次の項目に入れます。", "en": "Group settings → Robots → add a custom robot; copy the address starting with https://oapi.dingtalk.com/robot/send?access_token=. Choose signing for security and put the key in the next field." } },
+    { "key": "groupSecret", "type": "secret", "required": false, "label": { "zh-CN": "群机器人加签密钥（可选）", "ja": "グループロボットの署名鍵（任意）", "en": "Group robot signing key (optional)" } }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "manifest": 1,
+  "name": "teams",
+  "version": "1.0.0",
+  "engine": ">=0.33.0 <1.0.0",
+  "type": "channel",
+  "license": "AGPL-3.0-only",
+  "defaultEnabled": false,
+  "title": {
+    "zh-CN": "Microsoft Teams",
+    "ja": "Microsoft Teams",
+    "en": "Microsoft Teams"
+  },
+  "description": {
+    "zh-CN": "员工在 Teams 里和助手机器人私聊，或在频道里 @ 它提问；定时任务结果、审批和告警私聊推送（对方要先和机器人说过话）。需要在 Azure 建一个单租户的 Azure Bot，并且知筑要有只给聊天软件用的 HTTPS 地址（ZHIZHU_HOOK_ORIGIN）。可另填一个 Teams“工作流”Webhook 地址，把结果推送到频道。",
+    "ja": "従業員が Teams でアシスタントのボットとチャットするか、チャネルでメンションして質問します。定期タスクの結果・承認・アラートは個人チャットに届きます（先にボットと会話している必要があります）。Azure でシングルテナントの Azure Bot を作成し、チャットアプリ専用の HTTPS アドレス（ZHIZHU_HOOK_ORIGIN）が必要です。Teams の「ワークフロー」Webhook を入れると、チャネルにも送れます。",
+    "en": "Employees chat with the assistant bot in Teams or mention it in a channel; task results, approvals and alerts arrive in their personal chat (once they have talked to the bot). Needs a single-tenant Azure Bot and an HTTPS address for chat apps (ZHIZHU_HOOK_ORIGIN). Add a Teams Workflows webhook to post to a channel as well."
+  },
+  "credentials": [
+    {
+      "key": "appId",
+      "type": "text",
+      "required": false,
+      "label": {
+        "zh-CN": "Microsoft App ID",
+        "ja": "Microsoft App ID",
+        "en": "Microsoft App ID"
+      },
+      "help": {
+        "zh-CN": "Azure 门户 → 创建 Azure Bot（类型选单租户）→ 配置 → Microsoft App ID。消息终结点填“聊天软件”页面显示的地址，再在“频道”里加上 Microsoft Teams。 演示实例可以先不填，用 Bot Framework Emulator 试对话。",
+        "ja": "Azure ポータル → Azure Bot を作成（シングルテナント）→ 構成 → Microsoft App ID。メッセージング エンドポイントに「チャットアプリ」画面のアドレスを入れ、チャネルに Microsoft Teams を追加します。 デモ環境では空欄のまま Bot Framework Emulator で会話を試せます。",
+        "en": "Azure portal → create an Azure Bot (single tenant) → Configuration → Microsoft App ID. Set the messaging endpoint to the address on the Chat apps page and add the Microsoft Teams channel. On the demo instance you can leave these empty and try the conversation with the Bot Framework Emulator."
+      }
+    },
+    {
+      "key": "appPassword",
+      "type": "secret",
+      "required": false,
+      "label": {
+        "zh-CN": "客户端密码（Client secret）",
+        "ja": "クライアント シークレット",
+        "en": "Client secret"
+      },
+      "help": {
+        "zh-CN": "配置页的“管理密码” → 证书和密码 → 新客户端密码，复制“值”。",
+        "ja": "構成の「パスワードの管理」→ 証明書とシークレット → 新しいクライアント シークレットの「値」。",
+        "en": "Configuration → Manage password → Certificates & secrets → new client secret; copy its value."
+      }
+    },
+    {
+      "key": "tenantId",
+      "type": "text",
+      "required": false,
+      "label": {
+        "zh-CN": "租户 ID（Directory ID）",
+        "ja": "テナント ID（ディレクトリ ID）",
+        "en": "Tenant (directory) ID"
+      },
+      "help": {
+        "zh-CN": "配置页的 App Tenant ID。",
+        "ja": "構成画面の App Tenant ID。",
+        "en": "The App Tenant ID on the configuration page."
+      }
+    },
+    {
+      "key": "groupWebhook",
+      "type": "secret",
+      "required": false,
+      "label": {
+        "zh-CN": "频道推送用的工作流 Webhook 地址（可不填）",
+        "ja": "チャネル通知用ワークフロー Webhook（任意）",
+        "en": "Workflows webhook for a channel (optional)"
+      },
+      "help": {
+        "zh-CN": "在 Teams 频道 → 工作流 → “收到 Webhook 请求时发布到频道”，复制生成的地址。",
+        "ja": "Teams のチャネル → ワークフロー →「Webhook 要求を受信したらチャネルに投稿する」で作成した URL。",
+        "en": "In the Teams channel → Workflows → 'Post to a channel when a webhook request is received'; copy the URL."
+      }
+    }
+  ]
+}

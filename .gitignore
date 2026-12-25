@@ -1,0 +1,29 @@
+node_modules/
+data/
+!modules/data/
+!modules/data/**
+.env
+*.log
+
+# Development workspace protection
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.sqlite*
+*.db
+backups/
+work/
+# Excel files companies sync into data tables (their own data)
+excel-sync/
+
+erp-files/
+# Files companies put into folders that sync into documents (their own files; docs/DOC-FOLDERS.md)
+doc-sync/
+# Hot-plug packs dropped in on this machine (docs/HOT-PLUG.md)
+packs/
+
+# Extension packs placed on a server (not part of the code)
+packs/

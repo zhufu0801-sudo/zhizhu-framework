@@ -1,0 +1,53 @@
+# Dolibarr ERP beside 知筑, small: two containers, about 400 MB of memory. Started by install.sh, which creates .env
+# and secrets/. The web page is only bound to this machine; nginx (nginx.conf.example) is what the outside sees.
+name: dolibarr
+services:
+  db:
+    image: mariadb:11.4
+    command: ["--innodb-buffer-pool-size=64M", "--performance-schema=OFF", "--max-connections=40", "--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    environment:
+      MARIADB_ROOT_PASSWORD_FILE: /run/secrets/db_root_password
+      MARIADB_DATABASE: dolidb
+      MARIADB_USER: dolibarr
+      MARIADB_PASSWORD_FILE: /run/secrets/db_password
+      TZ: ${DOLI_TIMEZONE}
+    secrets: [db_root_password, db_password]
+    volumes: ["./data/db:/var/lib/mysql"]
+    mem_limit: 320m
+    restart: unless-stopped
+    logging: &logs { driver: json-file, options: { max-size: 5m, max-file: "2" } }
+  web:
+    image: dolibarr/dolibarr:24.0.4
+    depends_on: [db]
+    environment:
+      DOLI_DB_HOST: db
+      DOLI_DB_NAME: dolidb
+      DOLI_DB_USER: dolibarr
+      DOLI_DB_PASSWORD_FILE: /run/secrets/db_password
+      DOLI_ADMIN_LOGIN: admin
+      DOLI_ADMIN_PASSWORD_FILE: /run/secrets/admin_password
+      # The API keys are stored encrypted with this. It has to stay the same when the container is made again,
+      # or every key stops working.
+      DOLI_INSTANCE_UNIQUE_ID_FILE: /run/secrets/instance_id
+      DOLI_URL_ROOT: ${DOLI_URL_ROOT}
+      DOLI_COMPANY_NAME: ${DOLI_COMPANY_NAME}
+      DOLI_COMPANY_COUNTRYCODE: ${DOLI_COMPANY_COUNTRYCODE}
+      DOLI_LANG: ${DOLI_LANG}
+      DOLI_ZHIZHU_DEMO: ${DOLI_ZHIZHU_DEMO}
+      PHP_INI_DATE_TIMEZONE: ${DOLI_TIMEZONE}
+      PHP_INI_MEMORY_LIMIT: 128M
+    secrets: [db_password, admin_password, instance_id]
+    volumes:
+      - ./data/documents:/var/www/documents
+      - ./data/custom:/var/www/html/custom
+      - ./init:/var/www/scripts/docker-init.d:ro
+      - ./mpm_prefork.conf:/etc/apache2/mods-available/mpm_prefork.conf:ro
+    ports: ["127.0.0.1:${DOLI_PORT}:80"]
+    mem_limit: 384m
+    restart: unless-stopped
+    logging: *logs
+secrets:
+  db_root_password: { file: ./secrets/db_root_password }
+  db_password: { file: ./secrets/db_password }
+  admin_password: { file: ./secrets/admin_password }
+  instance_id: { file: ./secrets/instance_id }

@@ -1,0 +1,157 @@
+{
+  "manifest": 1,
+  "name": "moneyforward",
+  "version": "1.0.0",
+  "engine": ">=0.33.0 <1.0.0",
+  "type": "datasource",
+  "license": "AGPL-3.0-only",
+  "defaultEnabled": false,
+  "title": {
+    "zh-CN": "Money Forward 云会计",
+    "ja": "マネーフォワード クラウド会計",
+    "en": "Money Forward Cloud Accounting"
+  },
+  "description": {
+    "zh-CN": "让助手只读查询 Money Forward 云会计（マネーフォワード）里的分录、试算表和科目。用 API 密钥连接，不需要回调地址；知筑不会往里写。",
+    "ja": "マネーフォワード クラウド会計の仕訳・試算表・勘定科目をアシスタントが読み取り専用で参照します。API キーで接続するためコールバックは不要で、知筑からは書き込みません。",
+    "en": "Lets the assistant read journals, trial balances and accounts in Money Forward Cloud Accounting. Connects with an API key (no callback needed); 知筑 never writes to it."
+  },
+  "credentials": [
+    {
+      "key": "apiKey",
+      "type": "secret",
+      "required": true,
+      "label": {
+        "zh-CN": "API 密钥",
+        "ja": "API キー",
+        "en": "API key"
+      },
+      "help": {
+        "zh-CN": "マネーフォワード クラウドのアプリポータル → APIキー管理 → 新规登录，“利用可能サービス”勾选“事業者情報”和“クラウド会計・確定申告”。密钥只显示一次。",
+        "ja": "アプリポータル → APIキー管理 → 新規登録で「事業者情報」と「クラウド会計・確定申告」にチェック。キーは一度しか表示されません。",
+        "en": "App portal → API key management → new key with 'office information' and 'cloud accounting' checked. The key is shown only once."
+      }
+    },
+    {
+      "key": "officeCode",
+      "type": "text",
+      "required": false,
+      "label": {
+        "zh-CN": "事业者代码（1234-5678）",
+        "ja": "事業者コード（1234-5678）",
+        "en": "Office code (1234-5678)"
+      },
+      "help": {
+        "zh-CN": "一个密钥能看到多个事业者时必填；不知道的话先点“测试连接”，会列出可选的代码。",
+        "ja": "キーで複数の事業者が見える場合は必須。「接続テスト」で一覧が表示されます。",
+        "en": "Required when the key sees several offices; Test connection lists them."
+      }
+    }
+  ],
+  "tools": [
+    {
+      "name": "mf_journals",
+      "title": {
+        "zh-CN": "查分录",
+        "ja": "仕訳を確認",
+        "en": "Check journals"
+      },
+      "description": "查询マネーフォワード クラウド会計的仕訳（分录）。from、to 是交易日范围（YYYY-MM-DD，必填，最多 93 天）；account 是科目名称里的文字（借方或贷方），remark 是摘要里的文字。最多返回 200 行。",
+      "readOnly": true,
+      "access": "admin",
+      "external": true,
+      "timeoutMs": 30000,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to"
+        ],
+        "properties": {
+          "from": {
+            "type": "string",
+            "description": "交易日起",
+            "minLength": 10,
+            "maxLength": 10
+          },
+          "to": {
+            "type": "string",
+            "description": "交易日止",
+            "minLength": 10,
+            "maxLength": 10
+          },
+          "account": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "科目名称"
+          },
+          "remark": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "摘要里的文字"
+          }
+        }
+      }
+    },
+    {
+      "name": "mf_trial_balance",
+      "title": {
+        "zh-CN": "查试算表",
+        "ja": "試算表を確認",
+        "en": "Check the trial balance"
+      },
+      "description": "查询マネーフォワード クラウド会計的残高試算表。kind 为 pl（损益）或 bs（资产负债）；fiscalYear 是会计年度（不填为当前年度）。",
+      "readOnly": true,
+      "access": "admin",
+      "external": true,
+      "timeoutMs": 30000,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "pl",
+              "bs"
+            ],
+            "description": "损益或资产负债"
+          },
+          "fiscalYear": {
+            "type": "integer",
+            "minimum": 2000,
+            "maximum": 2100,
+            "description": "会计年度"
+          }
+        }
+      }
+    },
+    {
+      "name": "mf_accounts",
+      "title": {
+        "zh-CN": "查会计科目",
+        "ja": "勘定科目を確認",
+        "en": "Check accounts"
+      },
+      "description": "列出マネーフォワード クラウド会計里可用的勘定科目名称。keyword 可按名称筛选。",
+      "readOnly": true,
+      "access": "admin",
+      "external": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "名称里的文字"
+          }
+        }
+      }
+    }
+  ]
+}

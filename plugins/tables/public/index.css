@@ -1,0 +1,140 @@
+.tables.content { max-width: 1200px; }
+.tables .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.tables .tabs button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: #edf3f9; font-weight: 700; }
+.tables .facts { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 0 0 14px; }
+.tables details { padding: 12px 0; border-top: 1px solid var(--line); }
+.tables summary { cursor: pointer; font-weight: 700; }
+/* Things one opens now and then (new table, Excel sync, save a view) share a line until opened: the records come first. */
+.tables .panel > details:not([open]) { display: inline-block; vertical-align: top; margin: 0 28px 0 0; padding: 6px 0; border: 0; }
+.tables .panel > details:not([open]) > summary { font-weight: 500; font-size: 14px; }
+.tables form.filter { margin: 0 0 12px; }
+.tables form.filter label { margin: 0; flex: 1 1 220px; }
+.tables .row { margin: 8px 0; }
+.tables .row input, .tables .row select { width: auto; flex: 1 1 140px; min-width: 0; }
+.tables .row label { margin: 0; flex: 1 1 180px; }
+.tables .row label input, .tables .row label select { width: 100%; }
+.tables button.small { padding: 5px 10px; font-size: 13px; }
+.tables table.data { width: auto; min-width: 100%; }
+.tables table.data th, .tables table.data td { padding: 3px 4px; vertical-align: middle; white-space: nowrap; }
+.tables table.data td.plain { padding: 9px 8px; max-width: 320px; overflow: hidden; text-overflow: ellipsis; }
+.tables table.data .no { color: var(--muted); text-align: right; padding: 3px 8px; }
+.tables table.data input:not([type="checkbox"]), .tables table.data select { width: 100%; min-width: 130px; padding: 7px 8px; border-color: transparent; background: transparent; }
+.tables table.data input:not([type="checkbox"]):hover, .tables table.data select:hover { border-color: var(--line); }
+.tables table.data input:not([type="checkbox"]):focus, .tables table.data select:focus { border-color: var(--accent); background: white; }
+.tables table.data input[type="checkbox"] { width: 18px; height: 18px; margin: 6px 8px; }
+.tables button.sort { border: 0; background: transparent; padding: 6px 4px; font-weight: 700; border-radius: 4px; }
+.tables .pager { justify-content: space-between; }
+.tables form.add .grid { gap: 0 20px; }
+.tables label.check { display: flex; gap: 10px; align-items: center; }
+.tables label.check input { width: 18px; height: 18px; }
+.tables .field-row { border-bottom: 1px solid var(--line); }
+.tables .field-row .kind { flex: 0 0 auto; min-width: 70px; }
+@media (max-width: 760px) {
+  .tables .row input, .tables .row select { flex: 1 1 100%; }
+  .tables table.data input:not([type="checkbox"]), .tables table.data select { min-width: 110px; }
+}
+/* The shared stylesheet gives labels a display value, which would otherwise show a hidden one. */
+.tables [hidden] { display: none !important; }
+/* A table synced from Excel: where its data comes from, and why it cannot be edited here. */
+.synced-note{border-left:3px solid var(--accent,#2563eb);padding:.4rem .7rem;margin:.6rem 0;background:rgba(37,99,235,.06)}
+/* Views: board columns, a month calendar, and the record drawer. */
+.tables .tabs.views button { font-size: 13px; }
+.tables .link-like { border: 0; background: none; padding: 2px 4px; color: var(--accent, #2563eb); cursor: pointer; font: inherit; text-align: left; }
+.tables .board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 12px; overflow-x: auto; padding-bottom: 8px; }
+.tables .board .column { background: var(--fill, #f2f2f4); border-radius: 10px; padding: 8px; min-height: 120px; }
+.tables .board .column h3 { margin: 4px 4px 8px; font-size: 14px; }
+.tables .board .card { background: #fff; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.08); cursor: grab; }
+.tables .calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.tables .calendar .dow { font-size: 12px; color: var(--muted); text-align: center; }
+.tables .calendar .day { min-height: 86px; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 4px; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+.tables .calendar .day.other { opacity: .45; }
+.tables .calendar .day.today { border-color: var(--accent, #2563eb); }
+.tables .calendar .date { font-size: 12px; color: var(--muted); }
+.tables .calendar .chip { border: 0; border-radius: 5px; background: #e8f0fe; padding: 2px 5px; font-size: 12px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.tables .cal-head { align-items: center; gap: 10px; }
+.tables .record { border: 1px solid var(--accent, #2563eb); }
+.tables .record .spacer { flex: 1; }
+.tables .record select[multiple] { min-height: 90px; }
+.tables .history { padding-left: 18px; }
+.tables .history li { margin: 4px 0; }
+.tables label.check.inline { display: inline-flex; margin-right: 10px; }
+.tables .small { font-size: 12px; }
+@media (max-width: 760px) { .tables .calendar .day { min-height: 60px; } .tables .calendar .chip { font-size: 11px; } }
+
+/* No table yet: the ways to start. */
+.tables .start-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 10px 0 18px; }
+.tables a.start-card { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--line-soft, #e8e8ed); background: var(--surface, #fff); color: var(--ink, #1d1d1f); text-decoration: none; }
+.tables a.start-card:hover { border-color: var(--accent, #0071e3); text-decoration: none; }
+.tables a.start-card b { font-size: 14.5px; }
+.tables a.start-card .muted { font-size: 12.5px; line-height: 1.5; }
+
+/* The table as a spreadsheet: frozen number and first column, column grips, a selected block, live marks. */
+.tables .sheet { max-height: 70vh; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+.tables .sheet table.data thead th { position: sticky; top: 0; z-index: 3; background: var(--surface, #fff); box-shadow: inset 0 -1px 0 var(--line); }
+.tables .sheet table.data th.no, .tables .sheet table.data td.no { position: sticky; left: 0; z-index: 2; background: var(--surface, #fff); width: 52px; min-width: 52px; }
+.tables .sheet table.data th.first, .tables .sheet table.data td.first { position: sticky; left: 52px; z-index: 2; background: var(--surface, #fff); box-shadow: inset -1px 0 0 var(--line); }
+.tables .sheet table.data thead th.no, .tables .sheet table.data thead th.first { z-index: 4; }
+.tables .sheet table.data th { position: relative; }
+.tables .sheet .grip { position: absolute; top: 0; right: -3px; width: 7px; height: 100%; cursor: col-resize; z-index: 5; touch-action: none; }
+.tables .sheet .grip:hover { background: var(--accent, #2563eb); opacity: .35; }
+.tables .sheet table.data td { border-bottom: 1px solid var(--line-soft, #eee); }
+.tables .sheet table.data td.sel { background: rgba(37, 99, 235, .12); }
+.tables .sheet table.data td.sel input, .tables .sheet table.data td.sel select { background: transparent; }
+.tables .sheet table.data td.here { box-shadow: inset 0 0 0 2px #f59e0b; position: relative; }
+.tables .sheet table.data td.here::after { content: attr(data-who); position: absolute; top: -9px; right: 2px; font-size: 10px; line-height: 14px; padding: 0 4px; border-radius: 4px; background: #f59e0b; color: #fff; pointer-events: none; z-index: 6; }
+.tables .sheet table.data td.flash { animation: zz-flash 2.4s ease-out; }
+@keyframes zz-flash { from { background: rgba(250, 204, 21, .55); } to { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .tables .sheet table.data td.flash { animation: none; background: rgba(250, 204, 21, .3); } }
+.tables .sheet tr.group td { background: var(--fill, #f2f2f4); padding: 6px 8px; position: sticky; left: 0; }
+.tables .here-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+.tables .here-bar .who { background: #fef3c7; color: #92400e; border-radius: 999px; padding: 2px 9px; }
+/* Gallery cards and the form view. */
+.tables .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.tables .gallery .gcard { display: flex; flex-direction: column; gap: 4px; align-items: stretch; text-align: left; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface, #fff); height: auto; white-space: normal; cursor: pointer; }
+.tables .gallery .cover { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; background: var(--fill, #f2f2f4); border-radius: 8px; overflow: hidden; }
+.tables .gallery .cover img { width: 100%; height: 100%; object-fit: cover; }
+.tables .form-view { max-width: 560px; display: flex; flex-direction: column; gap: 10px; }
+.tables .form-view label { display: flex; flex-direction: column; gap: 4px; }
+.tables .form-view label.check { flex-direction: row; }
+.tables .form-view .req { color: #dc2626; }
+
+/* Gantt view: labels stay put on the left, the time axis scrolls sideways */
+.gantt{overflow-x:auto;border:1px solid var(--line,#e5e7eb);border-radius:10px;background:var(--card,#fff);position:relative}
+.gantt .g-head,.gantt .g-row{display:flex;min-width:max-content}
+.gantt .g-label{border-radius:0;border-top:0;border-bottom:0;border-left:0;position:sticky;left:0;z-index:2;flex:0 0 170px;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;padding:6px 10px;background:var(--card,#fff);border-right:1px solid var(--line,#e5e7eb)}
+.gantt .g-head{border-bottom:1px solid var(--line,#e5e7eb);height:44px}
+.gantt .g-scale{position:relative;height:44px}
+.gantt .g-month{position:absolute;top:3px;font-size:12px;font-weight:600;padding-left:3px;border-left:1px solid var(--line,#cbd5e1);white-space:nowrap}
+.gantt .g-day{position:absolute;bottom:3px;font-size:10px;text-align:center;color:var(--muted,#6b7280)}
+.gantt .g-day.weekend{color:#b45309}
+.gantt .g-day.monday{text-align:left;padding-left:2px;border-left:1px solid var(--line,#e5e7eb);white-space:nowrap}
+.gantt .g-today{position:absolute;top:0;height:9999px;border-left:2px solid #e11d48;opacity:.55;pointer-events:none;z-index:1}
+.gantt .g-row{border-bottom:1px solid var(--line,#f1f5f9)}
+.gantt .g-track{position:relative;height:34px}
+.gantt .g-bar{position:absolute;top:7px;height:20px;border:0;border-radius:5px;color:#fff;font-size:11px;line-height:20px;padding:0 6px;overflow:hidden;white-space:nowrap;cursor:pointer;min-width:6px}
+.gantt .g-bar:focus-visible{outline:2px solid #111;outline-offset:1px}
+.g-legend{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 8px}
+.g-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+@media (max-width:640px){.gantt .g-label{flex-basis:110px;max-width:110px}}
+
+/* E2: status rule editor */
+.flow-editor{margin:4px 0 10px}
+.flow-editor summary{cursor:pointer;font-size:13px;color:var(--muted,#6b7280)}
+.flow-grid{display:grid;gap:4px 6px;align-items:center;margin:8px 0;overflow-x:auto;font-size:13px}
+.flow-grid .to{font-weight:600;text-align:center;font-size:12px;line-height:1.25;overflow-wrap:anywhere;align-self:end}
+.flow-grid .from{padding-right:4px;min-width:4.5em;max-width:7em;line-height:1.25}
+@media (max-width:480px){.flow-grid{font-size:12px;gap:4px 2px}}
+.flow-grid .cell,.flow-grid .self{text-align:center}
+.flow-grid .self{color:#c0c4cc}
+.filled-note{background:#eef6ff;color:#0b5394;border-radius:10px;padding:8px 12px;font-size:13.5px;margin:0 0 10px}
+.ai-col{display:grid;gap:4px;padding:8px 0;border-bottom:1px solid var(--line,#e5e5ea)}
+.ai-col .muted{font-size:13px;overflow-wrap:anywhere}
+.ai-col .row{flex-wrap:wrap;gap:6px}
+form[data-form="ai-column"] textarea{width:100%;box-sizing:border-box}
+.field-row select[name="lock"]{max-width:11em}
+.public-box{margin-top:14px;padding:12px;border:1px dashed var(--line,#d1d5db);border-radius:12px}
+.public-box .row{flex-wrap:wrap;gap:6px}.public-box input[readonly]{flex:1 1 240px;min-width:0}
+.g-bar.movable{cursor:grab;touch-action:pan-y;position:absolute}
+.g-bar.dragging{cursor:grabbing;opacity:.85;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.g-handle{position:absolute;right:0;top:0;bottom:0;width:8px;cursor:ew-resize;border-radius:0 6px 6px 0;background:rgba(255,255,255,.35)}
+@media(max-width:600px){.field-row select[name="lock"]{max-width:none;flex:1 1 12em}}

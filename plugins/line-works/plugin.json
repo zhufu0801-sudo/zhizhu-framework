@@ -1,0 +1,116 @@
+{
+  "manifest": 1,
+  "name": "line-works",
+  "version": "1.0.0",
+  "engine": ">=0.33.0 <1.0.0",
+  "type": "channel",
+  "license": "AGPL-3.0-only",
+  "defaultEnabled": false,
+  "title": {
+    "zh-CN": "LINE WORKS",
+    "ja": "LINE WORKS",
+    "en": "LINE WORKS"
+  },
+  "description": {
+    "zh-CN": "员工在 LINE WORKS 里和“公司助手”机器人对话，定时任务结果、审批和告警推送到 LINE WORKS。LINE WORKS 通过回调把消息送到知筑，需要一个只给聊天软件用的 HTTPS 地址（ZHIZHU_HOOK_ORIGIN，例如 Cloudflare Tunnel）。",
+    "ja": "従業員が LINE WORKS のボットに話しかけるとアシスタントが答え、定期タスクの結果・承認・アラートも LINE WORKS に届きます。LINE WORKS はコールバックでメッセージを送るため、チャットアプリ専用の HTTPS アドレス（ZHIZHU_HOOK_ORIGIN。例：Cloudflare Tunnel）が必要です。",
+    "en": "Employees talk to the company bot in LINE WORKS; scheduled-task results, approvals and alerts are sent there too. LINE WORKS delivers messages by callback, so 知筑 needs an HTTPS address for chat apps (ZHIZHU_HOOK_ORIGIN, e.g. a Cloudflare Tunnel)."
+  },
+  "credentials": [
+    {
+      "key": "clientId",
+      "type": "text",
+      "required": true,
+      "label": {
+        "zh-CN": "Client ID",
+        "ja": "Client ID",
+        "en": "Client ID"
+      },
+      "help": {
+        "zh-CN": "LINE WORKS Developer Console → API 2.0 → 应用 → Client ID。OAuth Scopes 里要加 bot.message。",
+        "ja": "LINE WORKS Developer Console → API 2.0 → アプリ → Client ID。OAuth Scopes に bot.message を追加します。",
+        "en": "LINE WORKS Developer Console → API 2.0 → app → Client ID. Add bot.message to the OAuth scopes."
+      }
+    },
+    {
+      "key": "clientSecret",
+      "type": "secret",
+      "required": true,
+      "label": {
+        "zh-CN": "Client Secret",
+        "ja": "Client Secret",
+        "en": "Client Secret"
+      }
+    },
+    {
+      "key": "serviceAccount",
+      "type": "text",
+      "required": true,
+      "label": {
+        "zh-CN": "Service Account",
+        "ja": "Service Account",
+        "en": "Service Account"
+      },
+      "help": {
+        "zh-CN": "同一页面的 Service Account（形如 xxxxx.serviceaccount@公司域名）。",
+        "ja": "同じ画面の Service Account（xxxxx.serviceaccount@ドメイン）。",
+        "en": "The Service Account on the same page (xxxxx.serviceaccount@your-domain)."
+      }
+    },
+    {
+      "key": "privateKey",
+      "type": "secret",
+      "required": true,
+      "label": {
+        "zh-CN": "Private Key",
+        "ja": "Private Key",
+        "en": "Private Key"
+      },
+      "help": {
+        "zh-CN": "发行 Private Key 后下载的 .key 文件，用记事本打开，全部内容粘贴进来。",
+        "ja": "発行した Private Key（.key ファイル）をメモ帳で開き、全文を貼り付けます。",
+        "en": "Open the downloaded .key file in Notepad and paste all of it."
+      }
+    },
+    {
+      "key": "botId",
+      "type": "text",
+      "required": true,
+      "label": {
+        "zh-CN": "Bot ID",
+        "ja": "Bot ID",
+        "en": "Bot ID"
+      },
+      "help": {
+        "zh-CN": "Developer Console → Bot → 登录机器人时，Callback URL 填“聊天软件”页面显示的地址，打开“メッセージ受信”。",
+        "ja": "Developer Console → Bot で登録するとき、Callback URL に「チャットアプリ」画面のアドレスを入れ、メッセージ受信を有効にします。",
+        "en": "Developer Console → Bot: set the Callback URL to the address shown on the Chat apps page and turn on message receiving."
+      }
+    },
+    {
+      "key": "botSecret",
+      "type": "secret",
+      "required": true,
+      "label": {
+        "zh-CN": "Bot Secret",
+        "ja": "Bot Secret",
+        "en": "Bot Secret"
+      }
+    },
+    {
+      "key": "groupChannelId",
+      "type": "text",
+      "required": false,
+      "label": {
+        "zh-CN": "推送用的群（channelId，可不填）",
+        "ja": "通知先のトークルーム（channelId・任意）",
+        "en": "Group for pushes (channelId, optional)"
+      },
+      "help": {
+        "zh-CN": "把机器人拉进群后，群里的 channelId。不填就只推送给个人。",
+        "ja": "ボットを招待したトークルームの channelId。空欄なら個人宛てだけに送ります。",
+        "en": "The channelId of a room the bot was invited to. Leave empty to send only to individuals."
+      }
+    }
+  ]
+}

@@ -1,0 +1,404 @@
+{
+  "manifest": 1,
+  "name": "tables",
+  "version": "0.10.0",
+  "engine": ">=0.33.0 <1.0.0",
+  "type": "feature",
+  "license": "AGPL-3.0-only",
+  "defaultEnabled": false,
+  "title": {
+    "zh-CN": "数据表",
+    "ja": "データ表",
+    "en": "Data tables"
+  },
+  "description": {
+    "zh-CN": "简易的多维表格：在页面里建表、加字段、增删改记录、筛选排序，从 CSV 或 Excel 导入（一个工作表一张表）、导出为 CSV，也可以让一个文件夹里的 Excel 自动同步成只读的表。助手可以查询和统计企业允许它读的表；添加和修改记录需要审批。数据保存在知筑自己的数据库里，随加密备份一起备份。",
+    "ja": "簡易データ表です。ページ上で表・項目・レコードを作成・編集し、絞り込みと並べ替え、CSV / Excel の取り込み（シートごとに 1 つの表）と CSV 出力、フォルダー内の Excel を読み取り専用の表として自動同期することもできます。アシスタントは企業が許可した表を照会・集計でき、レコードの追加と変更には承認が必要です。データは知筑のデータベースに保存され、暗号化バックアップに含まれます。",
+    "en": "Simple data tables: build tables, fields and records on the page, filter and sort, import CSV or Excel (one table per sheet), export CSV, or keep the Excel files of a folder synced as read-only tables. The assistant can query and summarise the tables the company opens to it; adding or changing records needs approval. Data stays in the 知筑 database and is covered by the encrypted backup."
+  },
+  "resources": [
+    "tables"
+  ],
+  "provides": [
+    "data_tables"
+  ],
+  "assets": [
+    "index.html",
+    "index.js",
+    "index.css",
+    "sheet.js",
+    "form.html",
+    "form.js",
+    "form.css",
+    "gantt-move.js"
+  ],
+  "pages": [
+    {
+      "asset": "index.html",
+      "audience": "member",
+      "title": {
+        "zh-CN": "数据表",
+        "ja": "データ表",
+        "en": "Data tables"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "record_changed",
+      "title": {
+        "zh-CN": "数据表的记录有变化",
+        "ja": "データ表のレコードが変更された",
+        "en": "A data table record changed"
+      },
+      "notify": false
+    }
+  ],
+  "tools": [
+    {
+      "name": "tables_list",
+      "title": {
+        "zh-CN": "查看有哪些数据表",
+        "ja": "データ表の一覧",
+        "en": "List data tables"
+      },
+      "description": "列出企业在知筑里维护、并且允许助手读取的数据表：表名、说明、记录数、每个字段的名称和类型（单选字段带可选项），以及是否允许通过助手提出写入（writable）。查询或写入某张表之前先调用它，确认表名和字段名的准确写法。",
+      "readOnly": true,
+      "access": "all",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      }
+    },
+    {
+      "name": "tables_query",
+      "title": {
+        "zh-CN": "查询数据表",
+        "ja": "データ表を照会",
+        "en": "Query a data table"
+      },
+      "description": "查询一张数据表的记录，或者做计数、求和、平均、最小、最大。table 是表名。筛选条件最多两个，需同时满足：filterField 是字段名，filterOp 是比较方式（contains 包含、eq 等于、ne 不等于、gt 大于、gte 大于等于、lt 小于、lte 小于等于、empty 为空、notempty 不为空；不填按 eq），filterValue 是比较值（日期写成 2026-01-31，勾选字段写 true 或 false）；第二个条件用 filter2Field、filter2Op、filter2Value。sortField 是排序字段，sortDescending 为 true 时从大到小。limit 是最多返回多少条（默认 50，最多 200），offset 是跳过前多少条。需要统计时填 aggregate（count 计数、sum 求和、avg 平均、min 最小、max 最大），除 count 外还要用 aggregateField 指定字段；groupBy 可以按某个字段分组统计；分组时 groupOrder 为 valueAsc（统计值从小到大）或 valueDesc（从大到小）可排序，limit 限制返回多少组，例如找数量最少的 10 种产品。返回的每条记录带 recordNo（记录编号），修改记录时要用它。结果里的 matched 是符合条件的总条数。要把分组结果和另一张表对照（例如库存和安全库存比较），用 tables_compare。",
+      "readOnly": true,
+      "access": "all",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "table": {
+            "type": "string",
+            "description": "表名",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "filterField": {
+            "type": "string",
+            "description": "筛选字段名",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "filterOp": {
+            "type": "string",
+            "enum": [
+              "contains",
+              "eq",
+              "ne",
+              "gt",
+              "gte",
+              "lt",
+              "lte",
+              "empty",
+              "notempty"
+            ]
+          },
+          "filterValue": {
+            "type": "string",
+            "description": "比较值",
+            "maxLength": 200
+          },
+          "filter2Field": {
+            "type": "string",
+            "description": "第二个筛选字段名",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "filter2Op": {
+            "type": "string",
+            "enum": [
+              "contains",
+              "eq",
+              "ne",
+              "gt",
+              "gte",
+              "lt",
+              "lte",
+              "empty",
+              "notempty"
+            ]
+          },
+          "filter2Value": {
+            "type": "string",
+            "description": "第二个比较值",
+            "maxLength": 200
+          },
+          "sortField": {
+            "type": "string",
+            "description": "排序字段名",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "sortDescending": {
+            "type": "boolean"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5000
+          },
+          "aggregate": {
+            "type": "string",
+            "enum": [
+              "count",
+              "sum",
+              "avg",
+              "min",
+              "max"
+            ]
+          },
+          "aggregateField": {
+            "type": "string",
+            "description": "统计字段名",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "groupBy": {
+            "type": "string",
+            "description": "分组字段名",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "groupOrder": {
+            "type": "string",
+            "description": "分组结果的顺序",
+            "enum": [
+              "name",
+              "valueAsc",
+              "valueDesc"
+            ]
+          }
+        },
+        "required": [
+          "table"
+        ]
+      }
+    },
+    {
+      "name": "tables_compare",
+      "title": {
+        "zh-CN": "对照两张数据表",
+        "ja": "2 つのデータ表を照合",
+        "en": "Compare two data tables"
+      },
+      "description": "把一张表按某个字段分组统计，再和另一张表逐组对照，一次得出结果。例如“缺什么货”：table 填库存表，aggregate 填 sum，aggregateField 填数量，groupBy 填产品编号；joinTable 填产品表，havingField 填安全库存，havingOp 填 lt，joinAll 填 true，groupOrder 填 differenceAsc，就会按缺口从大到小列出库存总数低于安全库存的产品，difference 是差额（负数表示缺多少）。joinOn 是另一张表里和分组值对应的字段（不填用同名字段）；joinFields 是要一起带出的字段，逗号分隔，最多 5 个；havingOp 可用 lt、lte、gt、gte、eq、ne，不填 havingField 时只带出字段、不筛选；joinAll 为 true 时，另一张表里有、本表没有记录的也算一组（计数和求和按 0 算）。filterField、filterOp、filterValue 先筛选本表；groupOrder 为 valueAsc 或 valueDesc 时按统计值排序，为 differenceAsc 时按差额从小到大（最缺的在前）、differenceDesc 从大到小，limit 是最多返回多少组（默认 200）。结果里的 groupCount 是符合条件的总组数。",
+      "readOnly": true,
+      "access": "all",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "table": {
+            "type": "string",
+            "description": "表名",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "filterField": {
+            "type": "string",
+            "description": "筛选字段名",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "filterOp": {
+            "type": "string",
+            "enum": [
+              "contains",
+              "eq",
+              "ne",
+              "gt",
+              "gte",
+              "lt",
+              "lte",
+              "empty",
+              "notempty"
+            ]
+          },
+          "filterValue": {
+            "type": "string",
+            "description": "比较值",
+            "maxLength": 200
+          },
+          "aggregate": {
+            "type": "string",
+            "enum": [
+              "count",
+              "sum"
+            ]
+          },
+          "aggregateField": {
+            "type": "string",
+            "description": "统计字段名",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "groupBy": {
+            "type": "string",
+            "description": "分组字段名",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "joinTable": {
+            "type": "string",
+            "description": "要对照的另一张表名",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "joinOn": {
+            "type": "string",
+            "description": "另一张表里和分组值对应的字段名",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "joinFields": {
+            "type": "string",
+            "description": "从另一张表带出的字段名，逗号分隔",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "havingField": {
+            "type": "string",
+            "description": "另一张表里用来比较的数字字段名",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "havingOp": {
+            "type": "string",
+            "description": "统计值和 havingField 的比较方式",
+            "enum": [
+              "lt",
+              "lte",
+              "gt",
+              "gte",
+              "eq",
+              "ne"
+            ]
+          },
+          "joinAll": {
+            "type": "boolean",
+            "description": "另一张表里有、本表没有记录的也算一组"
+          },
+          "groupOrder": {
+            "type": "string",
+            "description": "分组结果的顺序",
+            "enum": [
+              "name",
+              "valueAsc",
+              "valueDesc",
+              "differenceAsc",
+              "differenceDesc"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        },
+        "required": [
+          "table",
+          "aggregate",
+          "groupBy",
+          "joinTable"
+        ]
+      }
+    },
+    {
+      "name": "tables_add_record",
+      "title": {
+        "zh-CN": "向数据表添加记录",
+        "ja": "データ表にレコードを追加",
+        "en": "Add a record to a data table"
+      },
+      "description": "向一张数据表添加一条记录。table 是表名；values 是一个 JSON 对象的字符串，键是字段名，值是内容，例如 {\"物料\":\"钢管\",\"数量\":50,\"到货日期\":\"2026-01-31\"}。字段名、类型和单选字段的可选项以 tables_list 的结果为准；只有 writable 为 true 的表可以写。需要审批，批准后才会写入。",
+      "readOnly": false,
+      "access": "all",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "table": {
+            "type": "string",
+            "description": "表名",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "values": {
+            "type": "string",
+            "description": "JSON 对象：字段名到内容",
+            "minLength": 2,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "table",
+          "values"
+        ]
+      }
+    },
+    {
+      "name": "tables_update_record",
+      "title": {
+        "zh-CN": "修改数据表的记录",
+        "ja": "データ表のレコードを変更",
+        "en": "Change a record in a data table"
+      },
+      "description": "修改一张数据表里的一条记录。table 是表名；recordNo 是记录编号，来自 tables_query 的结果；values 是一个 JSON 对象的字符串，只写要改的字段，值写 null 表示清空，例如 {\"数量\":80,\"备注\":null}。只有 writable 为 true 的表可以写。需要审批，批准后才会写入。",
+      "readOnly": false,
+      "access": "all",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "table": {
+            "type": "string",
+            "description": "表名",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "recordNo": {
+            "type": "integer",
+            "description": "记录编号",
+            "minimum": 1,
+            "maximum": 100000000
+          },
+          "values": {
+            "type": "string",
+            "description": "JSON 对象：要改的字段名到新内容",
+            "minLength": 2,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "table",
+          "recordNo",
+          "values"
+        ]
+      }
+    }
+  ],
+  "schemaVersion": 1
+}

@@ -1,0 +1,24 @@
+.language-switch{display:flex;align-items:center;gap:8px;margin:0;font-weight:400;white-space:nowrap}.language-switch select{margin:0;width:auto;min-width:96px}body>.language-switch,#app>.language-switch{justify-content:flex-end;padding:16px 24px}.brand-workspace{display:grid;grid-template-columns:minmax(300px,1fr) minmax(280px,.9fr);gap:22px;align-items:start}.brand-bilingual{padding-top:20px;border-top:1px solid var(--line-soft);margin-top:20px}.brand-bilingual h3{font-size:14px;margin:0 0 14px}.brand-preview-column{position:sticky;top:20px;min-width:0}.preview-controls{display:flex;gap:12px}.preview-controls label{flex:1}.brand-preview{background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;width:100%;overflow-wrap:anywhere}.brand-preview.mobile{max-width:340px;margin:auto}.brand-preview header{background:var(--brand-color);color:var(--brand-ink);padding:22px;display:flex;align-items:center;gap:14px}.brand-preview header img{object-fit:contain;background:white;border-radius:8px;flex-shrink:0}.brand-preview header p{font-size:12px;margin:7px 0 0}.brand-preview header strong{font-size:18px}.logo-placeholder{font-size:36px;flex-shrink:0}.brand-preview-body{padding:22px;font-size:13px;line-height:1.8}.brand-preview-body p,.preview-greeting,.brand-preview footer{white-space:pre-wrap}.preview-greeting{background:var(--fill);border-radius:18px;padding:14px 17px;margin:24px 0 16px}.preview-questions{display:flex;flex-direction:column;gap:8px}.preview-questions span{background:var(--accent-soft);color:var(--accent);padding:7px 14px;border-radius:999px;align-self:flex-start}.preview-input{margin-top:24px}.brand-preview footer{border-top:1px solid var(--line-soft);margin-top:22px;padding-top:16px;color:var(--muted)}.demo-label{background:var(--warn-bg);color:var(--warn-ink);padding:7px 12px;font-size:12px}.brand-workspace input[type=color]{height:44px;padding:4px}.header-actions{flex-wrap:wrap}.topbar{height:auto;min-height:52px;padding-top:8px;padding-bottom:8px}@media(max-width:1100px){.brand-workspace{grid-template-columns:1fr}.brand-preview-column{position:static}.brand-preview{max-width:650px;margin:auto}}@media(max-width:620px){.topbar{gap:8px;align-items:flex-start;flex-direction:column}.language-switch span{font-size:11px}.brand-workspace{grid-template-columns:minmax(0,1fr)}.brand-preview header{padding:18px}.brand-preview-column{width:100%}.brand-preview-body{padding:18px}.header-actions{width:100%;justify-content:space-between}}
+
+.quality-review { margin-top: 32px; border-top: 1px solid var(--line-soft); padding-top: 24px; }
+.quality-review label:has(input[type="checkbox"]) { display: flex; align-items: flex-start; gap: 10px; margin: 14px 0; }
+.quality-review input[type="checkbox"] { width: 18px; height: 18px; flex: 0 0 18px; margin: 2px 0; }
+.quality-review form { margin-bottom: 20px; }
+
+#import-jobs .doc-row { grid-template-columns: minmax(0,1fr) auto; }
+#import-jobs .doc-row .inline:empty { display:none; }
+@media(max-width:620px) { #import-jobs .doc-row { grid-template-columns:minmax(0,1fr); } #import-jobs .doc-row .inline { grid-column:1; flex-wrap:wrap; } }
+
+.ocr-option { display:flex; align-items:center; gap:10px; margin:16px 0; } .ocr-option input { width:18px; height:18px; flex:0 0 18px; }
+.preparation { background: var(--paper); border-radius: 12px; padding: 16px; margin: 20px 0; }
+.preparation > summary { font-weight: 600; cursor: pointer; }
+.preparation-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--line-soft); }
+.preparation-row > div:first-child { flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere; }
+.preparation-row p { margin: 6px 0; }
+.preparation-row .inline { flex-wrap: wrap; align-self: center; }
+.preparation-row a { font-size: 13px; }
+#test-body #evaluation-jobs .doc-row { display:flex; flex-wrap:wrap; gap:12px; }
+#evaluation-jobs .doc-row > div { flex:1 1 240px; min-width:0; overflow-wrap:anywhere; }
+#evaluation-jobs .doc-row > button { flex:0 0 auto; }
+
+@media(max-width:620px){.topbar{flex-direction:row;flex-wrap:wrap;align-items:center}.topbar .crumb{flex-basis:100%}.topbar .header-actions{width:100%;justify-content:space-between}}

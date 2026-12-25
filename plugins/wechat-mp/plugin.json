@@ -1,0 +1,20 @@
+{
+  "manifest": 1,
+  "name": "wechat-mp",
+  "version": "1.0.0",
+  "engine": ">=0.32.0 <1.0.0",
+  "type": "channel",
+  "license": "AGPL-3.0-only",
+  "defaultEnabled": false,
+  "title": { "zh-CN": "微信公众号", "ja": "WeChat 公式アカウント", "en": "WeChat Official Account" },
+  "description": {
+    "zh-CN": "员工在微信里给公司的公众号（已认证的服务号）发消息，由助手回答。需要知筑有公网 HTTPS 地址；只用微信、不用企业微信和钉钉的公司才需要它。主动推送只在对方 48 小时内发过消息时有效。",
+    "ja": "従業員が WeChat で会社の公式アカウント（認証済みサービスアカウント）にメッセージを送ると、アシスタントが回答します。知筑に公開 HTTPS アドレスが必要です。プッシュは相手が 48 時間以内にメッセージを送った場合のみ届きます。",
+    "en": "Employees message the company's WeChat Official Account (a verified service account) and the assistant answers. 知筑 needs a public HTTPS address. Pushed messages reach only people who wrote within the last 48 hours."
+  },
+  "credentials": [
+    { "key": "appId", "type": "text", "required": true, "label": { "zh-CN": "AppID", "ja": "AppID", "en": "AppID" }, "help": { "zh-CN": "公众号后台 → 设置与开发 → 基本配置。", "ja": "公式アカウント管理画面 → 設定と開発 → 基本設定。", "en": "Official Account console → Settings and development → Basic configuration." } },
+    { "key": "appSecret", "type": "secret", "required": true, "label": { "zh-CN": "AppSecret", "ja": "AppSecret", "en": "AppSecret" } },
+    { "key": "token", "type": "secret", "required": true, "label": { "zh-CN": "服务器配置的令牌（Token）", "ja": "サーバー設定のトークン（Token）", "en": "Server configuration token" }, "help": { "zh-CN": "在公众号“服务器配置”里自己设一个令牌，两边填一样的；消息加解密方式选“明文模式”。", "ja": "公式アカウントの「サーバー設定」で任意のトークンを決め、両方に同じ値を入れます。暗号化方式は「平文モード」を選びます。", "en": "Choose a token in the Official Account's server configuration and enter the same value here; choose plain-text mode for message encryption." } }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "manifest": 1,
+  "name": "freee",
+  "version": "1.0.0",
+  "engine": ">=0.33.0 <1.0.0",
+  "type": "datasource",
+  "license": "AGPL-3.0-only",
+  "defaultEnabled": false,
+  "title": {
+    "zh-CN": "freee 会计",
+    "ja": "freee会計",
+    "en": "freee Accounting"
+  },
+  "description": {
+    "zh-CN": "让助手只读查询 freee 会计里的交易（应收应付）、试算表和往来单位。数据留在 freee；知筑不写入 freee。需要在 freee 应用商店的开发者页面建一个应用。",
+    "ja": "freee会計の取引（売掛・買掛）、試算表、取引先をアシスタントが読み取り専用で参照します。データは freee に置いたままで、知筑から freee へは書き込みません。freee アプリストアの開発者ページでアプリを作成します。",
+    "en": "Lets the assistant read deals (receivables and payables), trial balances and partners in freee Accounting. The data stays in freee; 知筑 never writes to it. Create an app on the freee app store developer page."
+  },
+  "credentials": [
+    {
+      "key": "clientId",
+      "type": "text",
+      "required": true,
+      "label": {
+        "zh-CN": "Client ID",
+        "ja": "Client ID",
+        "en": "Client ID"
+      },
+      "help": {
+        "zh-CN": "freee 应用商店 → 开发者 → 新建应用（回调 URL 保持 urn:ietf:wg:oauth:2.0:oob，权限勾选会计的“参照”）。",
+        "ja": "freee アプリストア → 開発者 → アプリ作成（コールバック URL は urn:ietf:wg:oauth:2.0:oob のまま、会計の「参照」権限を付与）。",
+        "en": "freee app store → developers → new app (keep the callback URL urn:ietf:wg:oauth:2.0:oob; grant read access to accounting)."
+      }
+    },
+    {
+      "key": "clientSecret",
+      "type": "secret",
+      "required": true,
+      "label": {
+        "zh-CN": "Client Secret",
+        "ja": "Client Secret",
+        "en": "Client Secret"
+      }
+    },
+    {
+      "key": "authCode",
+      "type": "secret",
+      "required": false,
+      "label": {
+        "zh-CN": "授权码（第一次连接时填）",
+        "ja": "認可コード（初回接続時のみ）",
+        "en": "Authorization code (first connection only)"
+      },
+      "help": {
+        "zh-CN": "保存 Client ID 和 Secret 后点“测试连接”，打开提示里的网址，选好事业所并同意，把页面上的授权码粘贴到这里保存，再点一次“测试连接”。授权码 10 分钟内有效。",
+        "ja": "Client ID と Secret を保存して「接続テスト」を押し、表示された URL を開いて事業所を選んで許可し、表示された認可コードをここに貼って保存し、もう一度「接続テスト」を押します。コードの有効期限は 10 分です。",
+        "en": "Save the Client ID and secret, press Test connection, open the address it shows, choose the company and approve, paste the code here, save, then test again. The code is valid for 10 minutes."
+      }
+    }
+  ],
+  "tools": [
+    {
+      "name": "freee_deals",
+      "title": {
+        "zh-CN": "查 freee 交易",
+        "ja": "freee の取引を確認",
+        "en": "Check freee deals"
+      },
+      "description": "查询 freee 会计里的交易（取引）。type 为 income（收入/销售）或 expense（支出/采购）；status 为 unsettled（未结清，即应收应付）或 settled（已结清）；from、to 是发生日的范围（YYYY-MM-DD）；partner 是往来单位名称里的文字。最多返回 100 条。",
+      "readOnly": true,
+      "access": "admin",
+      "external": true,
+      "timeoutMs": 30000,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "income",
+              "expense"
+            ],
+            "description": "收入或支出"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "unsettled",
+              "settled"
+            ],
+            "description": "是否已结清"
+          },
+          "from": {
+            "type": "string",
+            "description": "发生日起",
+            "minLength": 10,
+            "maxLength": 10
+          },
+          "to": {
+            "type": "string",
+            "description": "发生日止",
+            "minLength": 10,
+            "maxLength": 10
+          },
+          "partner": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "往来单位名称"
+          }
+        }
+      }
+    },
+    {
+      "name": "freee_trial_balance",
+      "title": {
+        "zh-CN": "查 freee 试算表",
+        "ja": "freee の試算表を確認",
+        "en": "Check the freee trial balance"
+      },
+      "description": "查询 freee 会计的试算表。kind 为 pl（损益表）或 bs（资产负债表）；fiscalYear 是会计年度（不填为当前年度）；startMonth、endMonth 是会计月份 1–12（可不填）。只返回有金额的科目。",
+      "readOnly": true,
+      "access": "admin",
+      "external": true,
+      "timeoutMs": 30000,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "pl",
+              "bs"
+            ],
+            "description": "损益表或资产负债表"
+          },
+          "fiscalYear": {
+            "type": "integer",
+            "minimum": 2000,
+            "maximum": 2100,
+            "description": "会计年度"
+          },
+          "startMonth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "description": "开始月"
+          },
+          "endMonth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "description": "结束月"
+          }
+        }
+      }
+    },
+    {
+      "name": "freee_partners",
+      "title": {
+        "zh-CN": "查 freee 往来单位",
+        "ja": "freee の取引先を確認",
+        "en": "Check freee partners"
+      },
+      "description": "按名称查询 freee 会计里的往来单位（取引先），返回名称、代码等。",
+      "readOnly": true,
+      "access": "admin",
+      "external": true,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "keyword"
+        ],
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "名称里的文字"
+          }
+        }
+      }
+    }
+  ]
+}

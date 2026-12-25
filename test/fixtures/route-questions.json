@@ -1,0 +1,156 @@
+{
+  "note": "Fictional route acceptance set for the auto choice of how to read knowledge. The prepared knowledge is the fixture in test/auto-route.test.mjs: original text, one reviewed Wiki page, the concept 可用库存 (alias 可用量), the relations 华东精工→钢管 and 钢管→办公椅. tools=true means the assistant has business tools. expected is the right way as a person would label it.",
+  "questions": [
+    {
+      "question": "出差住宿每晚多少钱？",
+      "expected": "rag"
+    },
+    {
+      "question": "年假有几天？",
+      "expected": "rag"
+    },
+    {
+      "question": "报销单要在几天内提交？",
+      "expected": "rag"
+    },
+    {
+      "question": "供应商付款周期是几天？",
+      "expected": "rag"
+    },
+    {
+      "question": "加班费怎么计算？",
+      "expected": "rag"
+    },
+    {
+      "question": "出張の宿泊費の上限はいくらですか？",
+      "expected": "rag"
+    },
+    {
+      "question": "How many days of annual leave do I get?",
+      "expected": "rag"
+    },
+    {
+      "question": "可用库存怎么算？",
+      "expected": "combined"
+    },
+    {
+      "question": "可用量是多少的意思？",
+      "expected": "combined"
+    },
+    {
+      "question": "能卖的库存是什么意思？",
+      "expected": "combined",
+      "concept": "可用库存"
+    },
+    {
+      "question": "手上能动用的数量是指什么？",
+      "expected": "combined",
+      "concept": "可用库存"
+    },
+    {
+      "question": "華東精工が止まると影響するものは？",
+      "expected": "combined"
+    },
+    {
+      "question": "如果钢管断货，哪些产品受影响？",
+      "expected": "combined"
+    },
+    {
+      "question": "钢管和办公椅有什么联系？",
+      "expected": "combined"
+    },
+    {
+      "question": "华东精工供应什么？",
+      "expected": "combined"
+    },
+    {
+      "question": "What does 钢管 depend on upstream?",
+      "expected": "combined"
+    },
+    {
+      "question": "精工停产会波及哪些东西？",
+      "expected": "combined"
+    },
+    {
+      "question": "总结一下采购制度",
+      "expected": "wiki"
+    },
+    {
+      "question": "请概述一下报销规定",
+      "expected": "wiki"
+    },
+    {
+      "question": "購買規程をまとめて",
+      "expected": "wiki"
+    },
+    {
+      "question": "Give me an overview of the purchasing rules",
+      "expected": "wiki"
+    },
+    {
+      "question": "采购流程从头到尾讲讲",
+      "expected": "wiki"
+    },
+    {
+      "question": "发注の流れを教えて",
+      "expected": "wiki"
+    },
+    {
+      "question": "Walk me through the approval process",
+      "expected": "wiki"
+    },
+    {
+      "question": "新旧两版报销制度有什么区别？",
+      "expected": "wiki"
+    },
+    {
+      "question": "钢管现在还有多少库存？",
+      "expected": "business",
+      "tools": true
+    },
+    {
+      "question": "这周有哪些订单还没发货？",
+      "expected": "business",
+      "tools": true
+    },
+    {
+      "question": "AB-51 的 BOM 里缺哪些部件？",
+      "expected": "business",
+      "tools": true
+    },
+    {
+      "question": "受注残の納期を確認したい",
+      "expected": "business",
+      "tools": true
+    },
+    {
+      "question": "Which orders are late on stock?",
+      "expected": "business",
+      "tools": true
+    },
+    {
+      "question": "如果钢管断货，哪些订单受影响？",
+      "expected": "business",
+      "tools": true
+    },
+    {
+      "question": "出差住宿每晚多少钱？",
+      "expected": "rag",
+      "tools": true
+    },
+    {
+      "question": "库存盘点的规定是什么？",
+      "expected": "rag"
+    },
+    {
+      "question": "発注金額がいくらを超えると工場長の承認が必要ですか？",
+      "expected": "rag",
+      "tools": true
+    },
+    {
+      "question": "订单超过多少金额要厂长审批？",
+      "expected": "rag",
+      "tools": true
+    }
+  ]
+}

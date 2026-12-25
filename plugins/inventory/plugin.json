@@ -1,0 +1,317 @@
+{
+  "manifest": 1,
+  "name": "inventory",
+  "version": "1.4.0",
+  "engine": ">=0.32.0 <1.0.0",
+  "type": "feature",
+  "license": "AGPL-3.0-only",
+  "defaultEnabled": false,
+  "title": {
+    "zh-CN": "进销存",
+    "ja": "在庫・仕入・販売",
+    "en": "Stock and orders"
+  },
+  "description": {
+    "zh-CN": "商品、出入库、采购单和销售单，库存由出入库记录累计而成，低于安全库存时可以触发定时任务提醒。助手可以查库存、记录和订单；登记出入库和新建订单需要审批。",
+    "ja": "商品・入出庫・仕入注文・販売注文を管理します。在庫は入出庫記録の合計で、安全在庫を下回ると定期タスクで通知できます。アシスタントは在庫・記録・注文を照会でき、登録と注文作成には承認が必要です。",
+    "en": "Products, stock movements, purchase and sales orders. Stock is the sum of movements; falling below safety stock can trigger a scheduled task. The assistant reads stock, movements and orders; recording and creating orders needs approval."
+  },
+  "resources": [
+    "inventory"
+  ],
+  "assets": [
+    "index.html",
+    "index.js",
+    "index.css"
+  ],
+  "pages": [
+    {
+      "asset": "index.html",
+      "audience": "member",
+      "title": {
+        "zh-CN": "进销存",
+        "ja": "在庫・仕入・販売",
+        "en": "Stock and orders"
+      }
+    }
+  ],
+  "tools": [
+    {
+      "name": "inventory_stock",
+      "title": {
+        "zh-CN": "查库存",
+        "ja": "在庫を確認",
+        "en": "Check stock"
+      },
+      "description": "查询商品的当前库存、安全库存、单位和售价。keyword 按编码、名称或分类模糊匹配；lowOnly 为 true 时只返回低于安全库存的商品。",
+      "readOnly": true,
+      "access": "all",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "description": "编码、名称或分类里的文字",
+            "maxLength": 60
+          },
+          "lowOnly": {
+            "type": "boolean",
+            "description": "只看低于安全库存的商品"
+          }
+        }
+      }
+    },
+    {
+      "name": "inventory_bom_explode",
+      "title": {
+        "zh-CN": "按 BOM 展开零件",
+        "ja": "BOM で部品展開",
+        "en": "Explode BOM into parts"
+      },
+      "description": "按 BOM（物料清单）把产品或销售订单逐层展开成零件清单，同一零件合并，并和可用库存比较：need 需要量、available 可用库存、incoming 在途、shortage 缺口、toBuy 建议采购。数字由系统算好，直接引用，不要自己重算。给 orderNo 时按该订单下单时的 BOM 版本展开；否则给 productCode 和 quantity。",
+      "readOnly": true,
+      "access": "all",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "productCode": {
+            "type": "string",
+            "description": "产品编码",
+            "maxLength": 40
+          },
+          "quantity": {
+            "type": "number",
+            "description": "要生产或交付的数量",
+            "minimum": 0.0001,
+            "maximum": 1000000000
+          },
+          "orderNo": {
+            "type": "string",
+            "description": "销售订单号，例如 SO20261215-001",
+            "maxLength": 40
+          }
+        }
+      }
+    },
+    {
+      "name": "inventory_issue_check",
+      "title": {
+        "zh-CN": "领料核对",
+        "ja": "払い出しチェック",
+        "en": "Check production issues"
+      },
+      "description": "领料核对：按期间内生产入库的成品和 BOM 算出应领的零件，和实际原因为“生产”的出库比较；gap 大于 0 表示领料可能没登记或 BOM 不对。days 只能是 1、7 或 30，默认 7。数字由系统算好，直接引用。",
+      "readOnly": true,
+      "access": "all",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "days": {
+            "type": "integer",
+            "enum": [
+              1,
+              7,
+              30
+            ],
+            "description": "最近几天"
+          }
+        }
+      }
+    },
+    {
+      "name": "inventory_movements",
+      "title": {
+        "zh-CN": "查出入库记录",
+        "ja": "入出庫記録を確認",
+        "en": "Check stock movements"
+      },
+      "description": "查询最近的出入库记录。productCode 是商品编码，不填则查全部；days 是往前多少天（1–366，默认 30）。qty 为正是入库，为负是出库。",
+      "readOnly": true,
+      "access": "all",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "productCode": {
+            "type": "string",
+            "description": "商品编码",
+            "maxLength": 40
+          },
+          "days": {
+            "type": "integer",
+            "description": "往前多少天",
+            "minimum": 1,
+            "maximum": 366
+          }
+        }
+      }
+    },
+    {
+      "name": "inventory_orders",
+      "title": {
+        "zh-CN": "查订单",
+        "ja": "注文を確認",
+        "en": "Check orders"
+      },
+      "description": "查询采购单和销售单。kind 为 purchase（采购）或 sale（销售）；state 为 open（未完成）、done（已完成）或 cancelled（已取消）；party 是供应商或客户名称里的文字。",
+      "readOnly": true,
+      "access": "all",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "purchase",
+              "sale"
+            ],
+            "description": "订单类型"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "open",
+              "done",
+              "cancelled"
+            ],
+            "description": "订单状态"
+          },
+          "party": {
+            "type": "string",
+            "description": "供应商或客户",
+            "maxLength": 80
+          }
+        }
+      }
+    },
+    {
+      "name": "inventory_record_movement",
+      "title": {
+        "zh-CN": "登记出入库",
+        "ja": "入出庫を登録",
+        "en": "Record a stock movement"
+      },
+      "description": "登记一次入库或出库。productCode 是商品编码；kind 为 in（入库）或 out（出库）；quantity 是数量（大于 0）；reason 为 purchase、production、return、sale、loss 或 other。出库不能超过现有库存。需要审批，批准后才会登记。",
+      "readOnly": false,
+      "access": "all",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "productCode": {
+            "type": "string",
+            "description": "商品编码",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "in",
+              "out"
+            ],
+            "description": "入库或出库"
+          },
+          "quantity": {
+            "type": "number",
+            "description": "数量",
+            "minimum": 0.0001,
+            "maximum": 1000000000
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "purchase",
+              "production",
+              "return",
+              "sale",
+              "loss",
+              "other"
+            ],
+            "description": "原因"
+          },
+          "note": {
+            "type": "string",
+            "description": "备注",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "productCode",
+          "kind",
+          "quantity"
+        ]
+      }
+    },
+    {
+      "name": "inventory_create_order",
+      "title": {
+        "zh-CN": "新建采购单或销售单",
+        "ja": "仕入・販売注文を作成",
+        "en": "Create a purchase or sales order"
+      },
+      "description": "新建一张未完成的订单，不改库存；订单在页面上点“完成”时才登记出入库。kind 为 purchase 或 sale；party 是供应商或客户；lines 是 JSON 数组的字符串，每项 {\"code\":\"商品编码\",\"qty\":数量,\"price\":单价(可省略)}。需要审批。",
+      "readOnly": false,
+      "access": "all",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "purchase",
+              "sale"
+            ],
+            "description": "订单类型"
+          },
+          "party": {
+            "type": "string",
+            "description": "供应商或客户",
+            "maxLength": 80
+          },
+          "lines": {
+            "type": "string",
+            "description": "JSON 数组：商品编码、数量、单价",
+            "minLength": 2,
+            "maxLength": 4000
+          },
+          "note": {
+            "type": "string",
+            "description": "备注",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "kind",
+          "lines"
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "stock_low",
+      "urgent": true,
+      "title": {
+        "zh-CN": "有商品低于安全库存",
+        "ja": "安全在庫を下回った商品がある",
+        "en": "A product fell below safety stock"
+      }
+    },
+    {
+      "name": "issue_gap",
+      "urgent": false,
+      "title": {
+        "zh-CN": "有生产领料可能没登记",
+        "ja": "生産の払い出しが未登録の可能性があります",
+        "en": "Production issues may not be recorded"
+      }
+    }
+  ],
+  "schemaVersion": 1
+}

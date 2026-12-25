@@ -1,0 +1,257 @@
+{
+  "manifest": 1,
+  "name": "teable",
+  "version": "0.6.0",
+  "engine": ">=0.33.0 <1.0.0",
+  "type": "datasource",
+  "license": "AGPL-3.0-only",
+  "defaultEnabled": false,
+  "schemaVersion": 1,
+  "title": {
+    "zh-CN": "Teable 多维表格",
+    "ja": "Teable（多次元テーブル）",
+    "en": "Teable tables"
+  },
+  "description": {
+    "zh-CN": "连接企业自己部署的 Teable（开源多维表格）。助手可以查一个项目里的表和记录；新增、修改记录要先经过审批。管理员还可以把 ERP 的库存一键同步进 Teable 的一张表。多人实时编辑、视图和导入在 Teable 里完成，知筑通过它的接口读写，不改它的代码。",
+    "ja": "自社で運用する Teable（オープンソースの多次元テーブル）に接続します。アシスタントは 1 つのプロジェクトの表とレコードを参照でき、レコードの追加・変更は承認後に実行されます。管理者は ERP の在庫を Teable の表へワンクリックで同期できます。同時編集・ビュー・インポートは Teable 側で行い、知筑は API で読み書きするだけで Teable のコードは変更しません。",
+    "en": "Connects the company's own Teable (an open-source Airtable-style database). The assistant reads the tables and records of one project; adding or changing a record waits for approval. An administrator can also copy ERP stock into a Teable table with one click. Live co-editing, views and imports happen in Teable; 知筑 only uses its API and does not change its code."
+  },
+  "resources": [
+    "teable"
+  ],
+  "uses": [
+    "erp_stock"
+  ],
+  "credentials": [
+    {
+      "key": "baseUrl",
+      "type": "url",
+      "required": true,
+      "label": {
+        "zh-CN": "Teable 接口地址",
+        "ja": "Teable の API アドレス",
+        "en": "Teable API address"
+      },
+      "help": {
+        "zh-CN": "知筑服务器访问 Teable 用的地址。装在同一台服务器上时填 http://127.0.0.1:3000；否则填 https:// 开头的地址。",
+        "ja": "知筑のサーバーから Teable にアクセスするアドレス。同じサーバーにある場合は http://127.0.0.1:3000、それ以外は https:// で始まるアドレス。",
+        "en": "The address the 知筑 server uses to reach Teable. On the same server: http://127.0.0.1:3000; otherwise an https:// address."
+      }
+    },
+    {
+      "key": "publicUrl",
+      "type": "url",
+      "required": false,
+      "label": {
+        "zh-CN": "员工打开 Teable 的地址",
+        "ja": "従業員が開く Teable のアドレス",
+        "en": "Address people open Teable at"
+      },
+      "help": {
+        "zh-CN": "例如 https://table.example.com。填了以后，“多维表格”页上会有打开 Teable 的按钮；服务器把这个地址列入可嵌入的站点（ZHIZHU_FRAME_ORIGINS）后，电脑上会直接在页面里显示 Teable。",
+        "ja": "例：https://table.example.com。入力すると「多次元テーブル」ページに Teable を開くボタンが表示されます。サーバーでこのアドレスを埋め込み可能なサイト（ZHIZHU_FRAME_ORIGINS）に登録すると、パソコンではページ内に Teable が表示されます。",
+        "en": "For example https://table.example.com. With it, the Teable page shows a button that opens Teable; once the server lists this address among the sites that may be framed (ZHIZHU_FRAME_ORIGINS), a computer shows Teable inside the page."
+      }
+    },
+    {
+      "key": "baseId",
+      "type": "text",
+      "required": true,
+      "label": {
+        "zh-CN": "项目 ID",
+        "ja": "プロジェクト ID",
+        "en": "Project ID"
+      },
+      "help": {
+        "zh-CN": "在 Teable 里打开项目，地址栏 /base/ 后面以 bse 开头的一段。助手只能读写这一个项目。",
+        "ja": "Teable でプロジェクトを開いたときの URL の /base/ の後ろ、bse で始まる部分。アシスタントはこのプロジェクトだけを読み書きできます。",
+        "en": "Open the project in Teable: the part after /base/ in the address, starting with bse. The assistant can only reach this project."
+      }
+    },
+    {
+      "key": "token",
+      "type": "secret",
+      "required": true,
+      "label": {
+        "zh-CN": "访问令牌",
+        "ja": "アクセストークン",
+        "en": "Access token"
+      },
+      "help": {
+        "zh-CN": "Teable 左下角头像 → 设置 → 开发者工具 → 个人访问令牌 → 新建。权限勾表、字段、记录的查看，以及记录的新增和修改（数据同步要把删除带过去时，再勾记录的删除）；可访问的项目只选上面这一个。",
+        "ja": "Teable 左下のアイコン → 設定 → 開発者ツール → 個人アクセストークン → 新規作成。権限はテーブル・フィールド・レコードの閲覧とレコードの追加・更新（データ同期で削除も反映する場合はレコードの削除も）、対象は上のプロジェクトだけにします。",
+        "en": "In Teable: avatar (bottom left) → Settings → Developer tools → Personal access tokens → create. Scopes: read tables, fields and records, create and update records (and delete records, if data sync is to carry deletions over); give it only the project above."
+      }
+    }
+  ],
+  "assets": [
+    "index.html",
+    "index.js",
+    "index.css"
+  ],
+  "pages": [
+    {
+      "asset": "index.html",
+      "audience": "member",
+      "title": {
+        "zh-CN": "多维表格",
+        "ja": "多次元テーブル",
+        "en": "Teable tables"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "records_changed",
+      "title": {
+        "zh-CN": "Teable 里监视的表有记录新增、修改或删除",
+        "ja": "Teable の監視中の表でレコードが追加・変更・削除された",
+        "en": "A record was added, changed or deleted in a watched Teable table"
+      },
+      "notify": false
+    }
+  ],
+  "tools": [
+    {
+      "name": "teable_tables",
+      "title": {
+        "zh-CN": "列出多维表格的表",
+        "ja": "Teable の表一覧",
+        "en": "List Teable tables"
+      },
+      "description": "列出 Teable 项目里的表：表名和每张表的字段（字段名、类型）。查记录或写记录之前先用它确认表名和字段名。",
+      "readOnly": true,
+      "access": "all",
+      "timeoutMs": 30000,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      }
+    },
+    {
+      "name": "teable_records",
+      "title": {
+        "zh-CN": "查多维表格的记录",
+        "ja": "Teable のレコードを確認",
+        "en": "Check Teable records"
+      },
+      "description": "查 Teable 一张表的记录。table 是表名；keyword 是要找的文字（可不填，在所有字段里找）；field 和 value 一起用，表示只要某个字段等于某个值的记录（可不填）；limit 是返回条数（1–200，默认 50）。结果里 total 是符合条件的记录总数，每条记录带 id（修改记录时要用）。",
+      "readOnly": true,
+      "access": "all",
+      "timeoutMs": 30000,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "table"
+        ],
+        "properties": {
+          "table": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "表名"
+          },
+          "keyword": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "要找的文字"
+          },
+          "field": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "字段名"
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "字段要等于的值"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "返回条数"
+          }
+        }
+      }
+    },
+    {
+      "name": "teable_add_record",
+      "title": {
+        "zh-CN": "在多维表格里新增记录",
+        "ja": "Teable にレコードを追加",
+        "en": "Add a Teable record"
+      },
+      "description": "在 Teable 的一张表里新增一条记录。table 是表名；fields 是 JSON 对象文字，键是字段名、值是内容，例如 {\"品名\":\"钢管\",\"数量\":100,\"交期\":\"2026-12-20\"}。字段名先用 teable_tables 确认。",
+      "readOnly": false,
+      "access": "admin",
+      "timeoutMs": 30000,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "table",
+          "fields"
+        ],
+        "properties": {
+          "table": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "表名"
+          },
+          "fields": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 8000,
+            "description": "字段名到内容的 JSON 对象"
+          }
+        }
+      }
+    },
+    {
+      "name": "teable_update_record",
+      "title": {
+        "zh-CN": "修改多维表格的记录",
+        "ja": "Teable のレコードを変更",
+        "en": "Change a Teable record"
+      },
+      "description": "修改 Teable 一张表里的一条记录。table 是表名；recordId 是记录的 id（先用 teable_records 查到，以 rec 开头）；fields 是 JSON 对象文字，只写要改的字段，例如 {\"状态\":\"已发货\"}。",
+      "readOnly": false,
+      "access": "admin",
+      "timeoutMs": 30000,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "table",
+          "recordId",
+          "fields"
+        ],
+        "properties": {
+          "table": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "表名"
+          },
+          "recordId": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 60,
+            "description": "记录 id"
+          },
+          "fields": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 8000,
+            "description": "字段名到内容的 JSON 对象"
+          }
+        }
+      }
+    }
+  ]
+}

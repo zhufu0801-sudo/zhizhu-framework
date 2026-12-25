@@ -1,0 +1,24 @@
+[Unit]
+Description=Zhizhu enterprise knowledge assistant
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=zhizhu
+Group=zhizhu
+WorkingDirectory=/opt/zhizhu
+ExecStart=/usr/bin/node --env-file=/etc/zhizhu/zhizhu.env /opt/zhizhu/server.mjs
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=35
+KillSignal=SIGTERM
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/zhizhu /var/backups/zhizhu
+
+[Install]
+WantedBy=multi-user.target

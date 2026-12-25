@@ -1,0 +1,28 @@
+# The Dolibarr page for the outside. 知筑 on the same machine talks to http://127.0.0.1:8730 directly, so the API
+# (and the installer) are closed here: a leaked key is of no use from elsewhere.
+limit_req_zone $binary_remote_addr zone=dolilogin:5m rate=30r/m;
+server {
+    listen 80;
+    server_name erp.example.co.jp;
+    location /.well-known/acme-challenge/ { root /var/www/acme; }
+    location / { return 301 https://$host$request_uri; }
+}
+server {
+    listen 443 ssl http2;
+    server_name erp.example.co.jp;
+    ssl_certificate /etc/letsencrypt/live/erp.example.co.jp/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/erp.example.co.jp/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header X-Robots-Tag "noindex, nofollow" always;
+    client_max_body_size 12m;
+    location ~ ^/(api|install)(/|$) { return 403; }
+    location = /index.php { limit_req zone=dolilogin burst=20 nodelay; proxy_pass http://127.0.0.1:8730; include /etc/nginx/dolibarr-proxy.inc; }
+    location / { proxy_pass http://127.0.0.1:8730; include /etc/nginx/dolibarr-proxy.inc; }
+}
+# /etc/nginx/dolibarr-proxy.inc:
+#   proxy_http_version 1.1;
+#   proxy_set_header Host $host;
+#   proxy_set_header X-Forwarded-For $remote_addr;
+#   proxy_set_header X-Forwarded-Proto https;
+#   proxy_read_timeout 120s;

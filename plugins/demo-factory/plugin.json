@@ -1,0 +1,154 @@
+{
+  "manifest": 1,
+  "name": "demo-factory",
+  "version": "0.3.0",
+  "engine": ">=0.25.0 <1.0.0",
+  "type": "feature",
+  "license": "AGPL-3.0-only",
+  "defaultEnabled": false,
+  "title": {
+    "zh-CN": "模拟工厂（虚构数据）",
+    "ja": "模擬工場（架空データ）",
+    "en": "Demo factory (fictional data)"
+  },
+  "description": {
+    "zh-CN": "用来验证框架的示例插件：虚构的物料库存、产品用料表、生产计划和采购申请，带四个只读工具、一个需要审批的写操作工具和一个页面。数据全部是虚构的，不代表任何真实企业。",
+    "ja": "フレームワーク検証用のサンプルプラグインです。架空の資材在庫、部品表、生産計画、購買依頼と、読み取り専用ツール4つ、承認が必要な書き込みツール1つ、ページ1つを含みます。データはすべて架空です。",
+    "en": "A sample plugin for verifying the framework: fictional material stock, bills of materials, production plans and purchase requests, with four read-only tools, one write tool that needs approval, and one page. All data is fictional."
+  },
+  "provides": [
+    "demo_inventory"
+  ],
+  "resources": [
+    "factory"
+  ],
+  "assets": [
+    "index.html",
+    "index.js"
+  ],
+  "pages": [
+    {
+      "asset": "index.html",
+      "audience": "member",
+      "title": {
+        "zh-CN": "模拟工厂数据",
+        "ja": "模擬工場データ",
+        "en": "Demo factory data"
+      }
+    }
+  ],
+  "tools": [
+    {
+      "name": "factory_list_materials",
+      "title": {
+        "zh-CN": "查物料库存",
+        "ja": "資材在庫を照会",
+        "en": "List material stock"
+      },
+      "description": "列出每种物料的编码、名称、单位、当前库存和安全库存。数据为虚构演示数据。",
+      "readOnly": true,
+      "access": "all",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      }
+    },
+    {
+      "name": "factory_get_bom",
+      "title": {
+        "zh-CN": "查产品用料",
+        "ja": "部品表を照会",
+        "en": "Get bill of materials"
+      },
+      "description": "查询某个产品每生产一件需要的各种物料及用量。product 为产品名称，例如“折叠椅 A1”。数据为虚构演示数据。",
+      "readOnly": true,
+      "access": "all",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "product": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "product"
+        ]
+      }
+    },
+    {
+      "name": "factory_list_plans",
+      "title": {
+        "zh-CN": "查生产计划",
+        "ja": "生産計画を照会",
+        "en": "List production plans"
+      },
+      "description": "列出生产计划：产品、计划数量和交期。数据为虚构演示数据。",
+      "readOnly": true,
+      "access": "all",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      }
+    },
+    {
+      "name": "factory_list_purchase_requests",
+      "title": {
+        "zh-CN": "查采购申请",
+        "ja": "購買依頼を照会",
+        "en": "List purchase requests"
+      },
+      "description": "列出已经审批通过并创建的采购申请：单号、物料、数量、原因、申请人和批准人。数据为虚构演示数据。",
+      "readOnly": true,
+      "access": "all",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      }
+    },
+    {
+      "name": "factory_create_purchase_request",
+      "title": {
+        "zh-CN": "创建采购申请",
+        "ja": "購買依頼を作成",
+        "en": "Create a purchase request"
+      },
+      "description": "为一种物料创建采购申请。materialCode 为物料编码（例如 M-002），quantity 为采购数量，reason 为申请原因。数据为虚构演示数据。",
+      "readOnly": false,
+      "access": "all",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "materialCode": {
+            "type": "string",
+            "description": "物料编码",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "quantity": {
+            "type": "number",
+            "description": "采购数量",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "reason": {
+            "type": "string",
+            "description": "申请原因",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "materialCode",
+          "quantity"
+        ]
+      }
+    }
+  ],
+  "schemaVersion": 1
+}

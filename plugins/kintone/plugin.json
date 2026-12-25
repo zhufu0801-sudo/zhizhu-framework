@@ -1,0 +1,125 @@
+{
+  "manifest": 1,
+  "name": "kintone",
+  "version": "1.0.0",
+  "engine": ">=0.33.0 <1.0.0",
+  "type": "datasource",
+  "license": "AGPL-3.0-only",
+  "defaultEnabled": false,
+  "title": {
+    "zh-CN": "kintone",
+    "ja": "kintone",
+    "en": "kintone"
+  },
+  "description": {
+    "zh-CN": "让助手只读查询 kintone 里指定应用的记录。用各应用的 API 令牌连接（只给“记录查看”权限即可）；知筑不写入 kintone。",
+    "ja": "指定した kintone アプリのレコードをアシスタントが読み取り専用で参照します。各アプリの API トークン（「レコード閲覧」だけで十分）で接続し、知筑からは書き込みません。",
+    "en": "Lets the assistant read records of the kintone apps you list. Connects with each app's API token (view permission is enough); 知筑 never writes to kintone."
+  },
+  "credentials": [
+    {
+      "key": "baseUrl",
+      "type": "url",
+      "required": true,
+      "label": {
+        "zh-CN": "kintone 地址",
+        "ja": "kintone の URL",
+        "en": "kintone address"
+      },
+      "help": {
+        "zh-CN": "例如 https://example.cybozu.com",
+        "ja": "例：https://example.cybozu.com",
+        "en": "For example https://example.cybozu.com"
+      }
+    },
+    {
+      "key": "apps",
+      "type": "text",
+      "required": true,
+      "label": {
+        "zh-CN": "应用 ID（逗号分隔）",
+        "ja": "アプリ ID（カンマ区切り）",
+        "en": "App IDs (comma-separated)"
+      },
+      "help": {
+        "zh-CN": "应用网址 /k/ 后面的数字，例如 12,15。只有这里列出的应用才能被查询。",
+        "ja": "アプリの URL の /k/ の後ろの数字。例：12,15。ここに書いたアプリだけが参照されます。",
+        "en": "The number after /k/ in each app's address, e.g. 12,15. Only these apps can be read."
+      }
+    },
+    {
+      "key": "apiTokens",
+      "type": "secret",
+      "required": true,
+      "label": {
+        "zh-CN": "API 令牌（逗号分隔）",
+        "ja": "API トークン（カンマ区切り）",
+        "en": "API tokens (comma-separated)"
+      },
+      "help": {
+        "zh-CN": "每个应用 → 设置 → API 令牌 → 生成（权限只勾“记录查看”）→ 保存并更新应用。多个应用的令牌用逗号连起来。",
+        "ja": "各アプリ → 設定 → API トークン → 生成（「レコード閲覧」のみ）→ 保存してアプリを更新。複数のトークンはカンマでつなぎます。",
+        "en": "Each app → Settings → API token → generate (view records only) → save and update the app. Join several tokens with commas."
+      }
+    }
+  ],
+  "tools": [
+    {
+      "name": "kintone_apps",
+      "title": {
+        "zh-CN": "列出 kintone 应用",
+        "ja": "kintone アプリ一覧",
+        "en": "List kintone apps"
+      },
+      "description": "列出允许查询的 kintone 应用：应用 ID、名称和字段（字段代码、名称、类型）。查询记录前先用它确认字段代码。",
+      "readOnly": true,
+      "access": "admin",
+      "external": true,
+      "timeoutMs": 30000,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      }
+    },
+    {
+      "name": "kintone_records",
+      "title": {
+        "zh-CN": "查 kintone 记录",
+        "ja": "kintone のレコードを確認",
+        "en": "Check kintone records"
+      },
+      "description": "查询一个 kintone 应用的记录。app 是应用 ID；query 是 kintone 查询语句（例如 ステータス in (\"対応中\") and 期限 < TODAY() order by 期限 asc），不写 limit；limit 是返回条数（1–100，默认 20）。",
+      "readOnly": true,
+      "access": "admin",
+      "external": true,
+      "timeoutMs": 30000,
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "app"
+        ],
+        "properties": {
+          "app": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99999999,
+            "description": "应用 ID"
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "kintone 查询语句"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "返回条数"
+          }
+        }
+      }
+    }
+  ]
+}

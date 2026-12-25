@@ -1,0 +1,71 @@
+{
+  "manifest": 1,
+  "name": "wecom",
+  "version": "1.0.0",
+  "engine": ">=0.32.0 <1.0.0",
+  "type": "channel",
+  "license": "AGPL-3.0-only",
+  "defaultEnabled": false,
+  "title": {
+    "zh-CN": "企业微信",
+    "ja": "WeCom（企業微信）",
+    "en": "WeCom"
+  },
+  "description": {
+    "zh-CN": "员工在企业微信里直接向助手提问，定时任务结果、审批和告警推送到企业微信。使用企业微信“智能机器人”的长连接，不需要公网地址；可另填一个群机器人地址，把结果推送到群。",
+    "ja": "従業員が WeCom からアシスタントに直接質問でき、定期タスクの結果・承認・アラートを WeCom に送ります。WeCom「スマートロボット」の常時接続を使うため、公開アドレスは不要です。グループロボットのアドレスを入れると、グループにも送れます。",
+    "en": "Employees ask the assistant directly in WeCom; scheduled-task results, approvals and alerts are sent to WeCom. Uses the WeCom smart robot's long connection, so no public address is needed; add a group robot address to post to a group as well."
+  },
+  "credentials": [
+    {
+      "key": "botId",
+      "type": "text",
+      "required": true,
+      "label": {
+        "zh-CN": "机器人 Bot ID",
+        "ja": "ロボットの Bot ID",
+        "en": "Bot ID"
+      },
+      "help": {
+        "zh-CN": "企业微信管理后台 → 安全与管理 → 管理工具 → 智能机器人 → 创建机器人 → API 模式 → 使用长连接，复制 Bot ID。",
+        "ja": "WeCom 管理画面 → セキュリティと管理 → 管理ツール → スマートロボット → 作成 → API モード → 常時接続を選び、Bot ID をコピーします。",
+        "en": "WeCom admin console → Security and management → Management tools → Smart robots → Create → API mode → Long connection; copy the Bot ID."
+      }
+    },
+    {
+      "key": "botSecret",
+      "type": "secret",
+      "required": true,
+      "label": {
+        "zh-CN": "机器人 Secret",
+        "ja": "ロボットの Secret",
+        "en": "Bot secret"
+      }
+    },
+    {
+      "key": "groupWebhook",
+      "type": "secret",
+      "required": false,
+      "label": {
+        "zh-CN": "群机器人地址（可选）",
+        "ja": "グループロボットのアドレス（任意）",
+        "en": "Group robot address (optional)"
+      },
+      "help": {
+        "zh-CN": "群聊右上角 → 添加群机器人 → 复制以 https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key= 开头的地址。填了以后，定时任务结果可以推送到这个群。",
+        "ja": "グループチャット右上 → グループロボットを追加 → https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key= で始まるアドレスをコピーします。",
+        "en": "Group chat → Add group robot → copy the address that starts with https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=."
+      }
+    },
+    {
+      "key": "wsUrl",
+      "type": "text",
+      "required": false,
+      "label": {
+        "zh-CN": "长连接地址（私有部署才填）",
+        "ja": "常時接続アドレス（オンプレミスのみ）",
+        "en": "Long-connection address (private deployment only)"
+      }
+    }
+  ]
+}

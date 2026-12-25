@@ -1,0 +1,25 @@
+/* 资料文件夹: one card per folder, its files underneath. Phone first. */
+.folders .path { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+.folders .path code { font-size: 12.5px; background: var(--fill, #f2f2f7); padding: 3px 8px; border-radius: 6px; overflow-wrap: anywhere; word-break: break-all; }
+.folders .path button { padding: 3px 10px; font-size: 12.5px; }
+.folders .card h2 { justify-content: space-between; }
+.folders .card h2 span.name { overflow-wrap: anywhere; }
+.folders .facts { color: var(--muted, #6e6e73); font-size: 13px; margin: 4px 0 8px; overflow-wrap: anywhere; }
+.folders .pill.bad { background: #ffe5e5; color: #a1000f; }
+.folders .note { background: #eef4ff; color: #0b4fa8; border-radius: 10px; padding: 8px 10px; font-size: 13.5px; margin: 8px 0; }
+.folders .note a { color: inherit; font-weight: 600; }
+.folders ul.files { list-style: none; padding: 0; margin: 8px 0 0; }
+.folders ul.files li { border-top: 1px solid var(--line, #e5e5ea); padding: 8px 0; display: grid; gap: 4px; }
+.folders ul.files .file { font-weight: 600; overflow-wrap: anywhere; word-break: break-all; }
+.folders ul.files .what { font-size: 13.5px; color: var(--muted, #6e6e73); overflow-wrap: anywhere; }
+.folders ul.files .what.problem { color: #8a5300; }
+.folders ul.files .row { display: flex; flex-wrap: wrap; gap: 8px; }
+.folders ul.files button { padding: 4px 12px; font-size: 13px; }
+.folders .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.folders .actions .danger-link { background: none; border: 0; color: #d70015; cursor: pointer; font: inherit; padding: 6px 4px; }
+.folders details.more > summary { cursor: pointer; color: var(--muted, #6e6e73); font-size: 13.5px; margin-top: 10px; }
+.folders form.follow .whole { grid-column: 1 / -1; }
+.folders .pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; }
+.folders .pick button { padding: 3px 10px; font-size: 13px; border-radius: 999px; }
+.folders .steps { margin: 6px 0 0; padding-left: 20px; color: var(--muted, #6e6e73); font-size: 13.5px; }
+.folders form.follow label.check input { width: auto; flex: none; }

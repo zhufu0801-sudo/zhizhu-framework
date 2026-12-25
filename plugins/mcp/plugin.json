@@ -1,0 +1,37 @@
+{
+  "manifest": 1,
+  "name": "mcp",
+  "version": "1.3.0",
+  "engine": ">=0.25.0 <1.0.0",
+  "type": "datasource",
+  "license": "AGPL-3.0-only",
+  "defaultEnabled": true,
+  "title": {
+    "zh-CN": "MCP 只读连接",
+    "ja": "MCP 読み取り専用接続",
+    "en": "MCP read-only connector"
+  },
+  "description": {
+    "zh-CN": "连接经过核对的 MCP 服务，只授权声明为只读的工具。一家企业可以配置多个连接，在“MCP 连接”页面管理。",
+    "ja": "確認済みの MCP サービスに接続し、読み取り専用と宣言されたツールだけを許可します。企業ごとに複数の接続を設定でき、「MCP 接続」画面で管理します。",
+    "en": "Connects reviewed MCP services and grants only tools declared read-only. A company can keep several connections, managed on the MCP connections page."
+  },
+  "resources": [
+    "mcp"
+  ],
+  "assets": [
+    "index.html",
+    "index.js"
+  ],
+  "pages": [
+    {
+      "asset": "index.html",
+      "audience": "owner",
+      "title": {
+        "zh-CN": "MCP 连接",
+        "ja": "MCP 接続",
+        "en": "MCP connections"
+      }
+    }
+  ]
+}

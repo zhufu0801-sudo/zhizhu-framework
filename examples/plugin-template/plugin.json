@@ -1,0 +1,58 @@
+{
+  "manifest": 1,
+  "name": "plugin-template",
+  "version": "0.1.0",
+  "engine": ">=0.28.0 <1.0.0",
+  "type": "feature",
+  "license": "Apache-2.0",
+  "title": {
+    "zh-CN": "插件模板（记事示例）",
+    "ja": "プラグインテンプレート（メモの例）",
+    "en": "Plugin template (notes example)"
+  },
+  "description": {
+    "zh-CN": "给插件开发者起步用的最小示例：一张自己的数据表、一个只读工具、一个需要审批的写操作工具、一个页面、一项设置。复制后改名即可开始。",
+    "ja": "プラグイン開発者向けの最小サンプルです。独自のテーブル1つ、読み取り専用ツール1つ、承認が必要な書き込みツール1つ、ページ1つ、設定1項目を含みます。コピーして名前を変えるだけで始められます。",
+    "en": "A minimal starting point for plugin developers: one table of its own, one read-only tool, one write tool that needs approval, one page and one setting. Copy it and rename."
+  },
+  "credentials": [
+    {
+      "key": "label",
+      "type": "text",
+      "label": { "zh-CN": "页面上显示的名称", "ja": "ページに表示する名称", "en": "Name shown on the page" },
+      "help": { "zh-CN": "演示非密钥设置项：保存在插件设置里，页面读取后显示。", "ja": "キー以外の設定項目の例です。プラグイン設定に保存され、ページに表示されます。", "en": "Shows a non-secret setting: kept in the plugin settings and displayed by the page." }
+    }
+  ],
+  "resources": ["template-notes"],
+  "assets": ["index.html", "index.js"],
+  "pages": [
+    {
+      "asset": "index.html",
+      "audience": "member",
+      "title": { "zh-CN": "记事（模板示例）", "ja": "メモ（テンプレート例）", "en": "Notes (template example)" }
+    }
+  ],
+  "tools": [
+    {
+      "name": "template_list_notes",
+      "title": { "zh-CN": "查看记事", "ja": "メモを表示", "en": "List notes" },
+      "description": "列出本企业保存的全部记事。",
+      "readOnly": true,
+      "access": "all",
+      "inputSchema": { "type": "object", "additionalProperties": false, "properties": {} }
+    },
+    {
+      "name": "template_add_note",
+      "title": { "zh-CN": "新增记事", "ja": "メモを追加", "en": "Add a note" },
+      "description": "新增一条记事。这是写操作：调用后只提交申请，批准后才保存。",
+      "readOnly": false,
+      "access": "all",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": { "text": { "type": "string", "description": "记事内容", "minLength": 1, "maxLength": 200 } },
+        "required": ["text"]
+      }
+    }
+  ]
+}

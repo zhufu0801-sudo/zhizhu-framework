@@ -1,0 +1,66 @@
+{
+  "manifest": 1,
+  "name": "google-chat",
+  "version": "1.0.0",
+  "engine": ">=0.33.0 <1.0.0",
+  "type": "channel",
+  "license": "AGPL-3.0-only",
+  "defaultEnabled": false,
+  "title": {
+    "zh-CN": "Google Chat",
+    "ja": "Google Chat",
+    "en": "Google Chat"
+  },
+  "description": {
+    "zh-CN": "员工在 Google Chat 里和助手私聊，或在聊天室里 @ 它提问（在原话题里回复）；定时任务结果、审批和告警私聊推送（对方要先和助手说过话）。需要在 Google Cloud 建一个 Chat 应用（HTTP 端点）和一个服务账号，并且知筑要有只给聊天软件用的 HTTPS 地址（ZHIZHU_HOOK_ORIGIN）。可另填一个聊天室的传入 Webhook，把结果推送到聊天室。",
+    "ja": "従業員が Google Chat でアシスタントと 1 対 1 で話すか、スペースでメンションして質問します（元のスレッドに返信）。定期タスクの結果・承認・アラートは 1 対 1 のチャットに届きます（先にアシスタントと会話している必要があります）。Google Cloud で Chat アプリ（HTTP エンドポイント）とサービス アカウントを作成し、チャットアプリ専用の HTTPS アドレス（ZHIZHU_HOOK_ORIGIN）が必要です。スペースの着信 Webhook を入れると、スペースにも送れます。",
+    "en": "Employees chat with the assistant one to one in Google Chat, or mention it in a space (it replies in the thread); task results, approvals and alerts arrive in their direct chat (once they have talked to it). Needs a Chat app (HTTP endpoint) and a service account in Google Cloud, and an HTTPS address for chat apps (ZHIZHU_HOOK_ORIGIN). Add a space's incoming webhook to post to a space as well."
+  },
+  "credentials": [
+    {
+      "key": "projectNumber",
+      "type": "text",
+      "required": true,
+      "label": {
+        "zh-CN": "项目编号（Project number）",
+        "ja": "プロジェクト番号（Project number）",
+        "en": "Project number"
+      },
+      "help": {
+        "zh-CN": "Google Cloud 控制台 → 首页的“项目信息”里的项目编号（纯数字）。Google Chat 发来的令牌以它为接收方。",
+        "ja": "Google Cloud コンソール → ダッシュボードの「プロジェクト情報」のプロジェクト番号（数字のみ）。Google Chat からのトークンの宛先になります。",
+        "en": "Google Cloud console → Project info on the dashboard → Project number (digits only). Tokens from Google Chat are addressed to it."
+      }
+    },
+    {
+      "key": "serviceAccount",
+      "type": "secret",
+      "required": true,
+      "label": {
+        "zh-CN": "服务账号密钥（JSON 全文）",
+        "ja": "サービス アカウントの鍵（JSON 全体）",
+        "en": "Service account key (the whole JSON)"
+      },
+      "help": {
+        "zh-CN": "IAM 和管理 → 服务账号 → 新建（不需要授予角色）→ 密钥 → 添加密钥 → JSON，把下载的文件内容整个粘贴进来。再到 Google Chat API → 配置：应用名称和头像，连接设置选“HTTP 端点网址”，填“聊天软件”页面显示的地址；“身份验证受众”选“项目编号”；勾选“加入聊天室和群组对话”。",
+        "ja": "IAM と管理 → サービス アカウント → 作成（ロール不要）→ 鍵 → 鍵を追加 → JSON。ダウンロードしたファイルの中身をそのまま貼り付けます。続けて Google Chat API → 構成：アプリ名とアバター、接続設定は「HTTP エンドポイント URL」で「チャットアプリ」画面のアドレス、「認証オーディエンス」は「プロジェクト番号」、「スペースとグループの会話に参加する」をオンにします。",
+        "en": "IAM & Admin → Service accounts → Create (no roles) → Keys → Add key → JSON; paste the whole file. In Google Chat API → Configuration set the HTTP endpoint URL to the address on the Chat apps page, audience 'Project number', and allow joining spaces."
+      }
+    },
+    {
+      "key": "groupWebhook",
+      "type": "secret",
+      "required": false,
+      "label": {
+        "zh-CN": "聊天室推送用的传入 Webhook（可不填）",
+        "ja": "スペース通知用の着信 Webhook（任意）",
+        "en": "Incoming webhook for a space (optional)"
+      },
+      "help": {
+        "zh-CN": "在 Google Chat 聊天室 → 应用和集成 → Webhook → 添加，复制生成的地址（https://chat.googleapis.com/v1/spaces/…）。",
+        "ja": "Google Chat のスペース → アプリと統合 → Webhook → 追加で作成した URL（https://chat.googleapis.com/v1/spaces/…）。",
+        "en": "In the Google Chat space → Apps & integrations → Webhooks → Add; copy the URL (https://chat.googleapis.com/v1/spaces/…)."
+      }
+    }
+  ]
+}

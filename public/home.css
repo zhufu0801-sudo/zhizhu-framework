@@ -1,0 +1,44 @@
+/* The start page and 管理. Both read as short lists: one line for the name, one for what it is for. */
+.home,.manage{max-width:880px;margin:0 auto;display:grid;gap:30px}
+.manage{padding:28px 20px 60px;gap:26px}
+.home h1,.manage h1{font-size:24px;line-height:1.3;margin:0 0 12px;font-weight:650;letter-spacing:0}
+.home h2,.manage h2{font-size:15px;margin:0;font-weight:600}
+.home-ask{display:flex;gap:8px;margin:0}
+.home-ask input{flex:1;min-width:0;margin:0;min-height:48px;padding:10px 14px;font-size:16px;border:1px solid var(--line,#d2d2d7);border-radius:12px;background:var(--surface,#fff)}
+.home-ask button{min-height:48px;padding:10px 20px;border-radius:12px;white-space:nowrap}
+.home-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 8px}
+.home-head a{font-size:13px}
+.home-todo,.manage-list{list-style:none;margin:0;padding:0;background:var(--surface,#fff);border-radius:14px;overflow:hidden}
+.home-todo li+li,.manage-list li+li{border-top:1px solid var(--line-soft,#e8e8ed)}
+.home-todo a{display:flex;align-items:center;gap:12px;padding:13px 16px;color:inherit;text-decoration:none;min-height:48px}
+.home-todo a:hover,.manage-list a:hover,.home-tile:hover{background:#fafafc;text-decoration:none}
+.home-todo span{flex:1;min-width:0;overflow-wrap:anywhere}
+.home-todo small{color:var(--muted,#6e6e73);font-size:12.5px;text-align:right}
+.home-todo .icon{width:14px;height:14px;color:#86868b;transform:rotate(-90deg)}
+.home-none{margin:0;padding:14px 16px;background:var(--surface,#fff);border-radius:14px;color:var(--muted,#6e6e73)}
+.home-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.home-tile{display:block;background:var(--surface,#fff);border-radius:14px;padding:14px 16px;color:inherit;text-decoration:none;min-height:104px}
+.home-tile .icon{color:var(--accent,#0071e3);width:22px;height:22px;margin:0 0 8px}
+.home-tile b{display:block;font-weight:600;font-size:15px}
+.home-tile span{display:block;color:var(--muted,#6e6e73);font-size:13px;line-height:1.45;margin-top:2px}
+.home-more{margin-top:12px}
+.home-more summary{cursor:pointer;color:var(--accent,#0071e3);padding:6px 0;margin-bottom:6px}
+.manage h2{margin:0 0 8px}
+.manage-find{display:grid;gap:6px;font-size:13px;color:var(--muted,#6e6e73);margin:0}
+.manage-find input{margin:0;min-height:44px;font-size:16px;border-radius:12px}
+.manage #rows{display:grid;gap:26px}
+.manage-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.manage-list li+li{border-top:0}
+.manage-list li{border-bottom:1px solid var(--line-soft,#e8e8ed)}
+.manage-list a{display:flex;gap:12px;padding:12px 16px;color:inherit;text-decoration:none;height:100%}
+.manage-list .icon{color:var(--accent,#0071e3);width:20px;height:20px;margin-top:2px;flex:0 0 auto}
+.manage-list b{display:block;font-weight:600}
+.manage-list small{display:block;color:var(--muted,#6e6e73);font-size:13px;line-height:1.45}
+@media(max-width:620px){
+  .home{gap:24px}.home h1,.manage h1{font-size:21px}
+  .manage{padding:20px 14px 48px}
+  .home-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home-tile{padding:12px 13px;min-height:0}
+  .home-todo a{flex-wrap:wrap;gap:2px 10px}.home-todo small{flex-basis:100%;order:3;text-align:left}
+  .manage-list{grid-template-columns:minmax(0,1fr)}
+}

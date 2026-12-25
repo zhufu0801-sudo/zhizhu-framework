@@ -1,0 +1,244 @@
+{
+  "manifest": 1,
+  "name": "finance",
+  "version": "1.2.0",
+  "engine": ">=0.32.0 <1.0.0",
+  "type": "feature",
+  "license": "AGPL-3.0-only",
+  "defaultEnabled": false,
+  "title": {
+    "zh-CN": "记账",
+    "ja": "記帳",
+    "en": "Bookkeeping"
+  },
+  "description": {
+    "zh-CN": "简单的收支记账：账户余额、按月收入支出、应收应付和逾期提醒。默认只有企业管理员能看到账目。助手可以查询；记账和登记收付需要审批。这不是正式的会计账簿，报税请以会计的账为准。",
+    "ja": "簡単な収支の記帳：口座残高、月別の収入と支出、売掛・買掛と期限超過。既定では企業管理者だけが閲覧できます。アシスタントは照会でき、記帳と入出金の登録には承認が必要です。正式な会計帳簿ではありません。",
+    "en": "Simple bookkeeping: account balances, monthly income and expenses, receivables and payables with overdue items. Only the company administrator sees the books by default. The assistant can read; recording needs approval. Not a formal accounting ledger."
+  },
+  "resources": [
+    "finance"
+  ],
+  "assets": [
+    "index.html",
+    "index.js",
+    "index.css",
+    "tax.js",
+    "tax-notes.js"
+  ],
+  "pages": [
+    {
+      "asset": "index.html",
+      "audience": "editor",
+      "title": {
+        "zh-CN": "记账",
+        "ja": "記帳",
+        "en": "Bookkeeping"
+      }
+    }
+  ],
+  "tools": [
+    {
+      "name": "finance_summary",
+      "title": {
+        "zh-CN": "查本月收支",
+        "ja": "月次の収支を確認",
+        "en": "Check a month's income and expenses"
+      },
+      "description": "查询某个月（按收付日期）的收入、支出、结余、各分类金额，以及应收未收、应付未付和各账户余额。month 为 YYYY-MM，不填为本月。",
+      "readOnly": true,
+      "access": "admin",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "month": {
+            "type": "string",
+            "description": "月份 YYYY-MM",
+            "minLength": 7,
+            "maxLength": 7
+          }
+        }
+      }
+    },
+    {
+      "name": "finance_entries",
+      "title": {
+        "zh-CN": "查账目",
+        "ja": "帳簿を確認",
+        "en": "Check entries"
+      },
+      "description": "查询账目明细。month 为 YYYY-MM；kind 为 income（收入）、expense（支出）或 transfer（转账）；category 是分类；party 是对方名称里的文字；openOnly 为 true 时只查未收付的应收应付（不限月份）。",
+      "readOnly": true,
+      "access": "admin",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "month": {
+            "type": "string",
+            "description": "月份 YYYY-MM",
+            "minLength": 7,
+            "maxLength": 7
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "income",
+              "expense",
+              "transfer"
+            ],
+            "description": "类型"
+          },
+          "category": {
+            "type": "string",
+            "description": "分类",
+            "maxLength": 20
+          },
+          "party": {
+            "type": "string",
+            "description": "对方",
+            "maxLength": 80
+          },
+          "openOnly": {
+            "type": "boolean",
+            "description": "只看未收付"
+          }
+        }
+      }
+    },
+    {
+      "name": "finance_tax",
+      "title": {
+        "zh-CN": "查税额和申报期限",
+        "ja": "税額と申告期限を確認",
+        "en": "Check tax and filing dates"
+      },
+      "description": "按记账数据算出某个月或季度的销项税、进项税、可抵扣进项和应纳税额估算（中国增值税或日本消费税，按公司的税务设置），列出有问题的记录（没有发票号、对方没有登录号等）和接下来的申报缴纳期限。period 为 YYYY-MM 或 YYYY-Q1…Q4，不填为本月。结果是估算，不是申报表。",
+      "readOnly": true,
+      "access": "admin",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "period": {
+            "type": "string",
+            "description": "YYYY-MM 或 YYYY-Q1…Q4",
+            "minLength": 7,
+            "maxLength": 7
+          }
+        }
+      }
+    },
+    {
+      "name": "finance_record_entry",
+      "title": {
+        "zh-CN": "记一笔账",
+        "ja": "記帳する",
+        "en": "Record an entry"
+      },
+      "description": "记一笔收入或支出。kind 为 income 或 expense；amount 为金额；category 为分类；paid 为 false 表示还没收付（记为应收或应付，可填到期日 due）；已收付时 account 填账户名称。需要审批。",
+      "readOnly": false,
+      "access": "admin",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "income",
+              "expense"
+            ],
+            "description": "收入或支出"
+          },
+          "amount": {
+            "type": "number",
+            "description": "金额",
+            "minimum": 0.01,
+            "maximum": 1000000000000
+          },
+          "category": {
+            "type": "string",
+            "description": "分类",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "paid": {
+            "type": "boolean",
+            "description": "是否已收付"
+          },
+          "account": {
+            "type": "string",
+            "description": "账户名称",
+            "maxLength": 30
+          },
+          "party": {
+            "type": "string",
+            "description": "对方",
+            "maxLength": 80
+          },
+          "day": {
+            "type": "string",
+            "description": "日期 YYYY-MM-DD",
+            "maxLength": 10
+          },
+          "due": {
+            "type": "string",
+            "description": "到期日 YYYY-MM-DD",
+            "maxLength": 10
+          },
+          "note": {
+            "type": "string",
+            "description": "备注",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "kind",
+          "amount",
+          "category"
+        ]
+      }
+    },
+    {
+      "name": "finance_settle",
+      "title": {
+        "zh-CN": "登记收款或付款",
+        "ja": "入金・支払を登録",
+        "en": "Mark as received or paid"
+      },
+      "description": "把一笔应收或应付登记为已收付。entryId 是 finance_entries 结果里的 id（先用 openOnly 为 true 找到这笔未收付的记录）；account 是收付用的账户名称。需要审批。",
+      "readOnly": false,
+      "access": "admin",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "entryId": {
+            "type": "string",
+            "description": "记录编号",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "account": {
+            "type": "string",
+            "description": "账户名称",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "day": {
+            "type": "string",
+            "description": "收付日期 YYYY-MM-DD",
+            "maxLength": 10
+          }
+        },
+        "required": [
+          "entryId",
+          "account"
+        ]
+      }
+    }
+  ],
+  "schemaVersion": 1
+}

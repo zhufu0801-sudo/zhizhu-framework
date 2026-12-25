@@ -1,0 +1,25 @@
+# Replace knowledge.company.example and TLS paths. Nginx must run on the application host.
+server {
+    listen 443 ssl;
+    server_name knowledge.company.example;
+    ssl_certificate /etc/ssl/zhizhu/fullchain.pem;
+    ssl_certificate_key /etc/ssl/zhizhu/privkey.pem;
+    client_max_body_size 13m;
+    # Scripts and styles only (a first visit is a quarter of the size). Not JSON: answers carry people's data.
+    gzip on;
+    gzip_types text/css text/javascript application/javascript image/svg+xml application/manifest+json;
+    gzip_min_length 1024;
+    gzip_proxied any;
+    gzip_vary on;
+    location / {
+        proxy_pass http://127.0.0.1:4321;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_buffering off;
+        proxy_cache off;
+        proxy_read_timeout 660s;
+        proxy_send_timeout 660s;
+    }
+}

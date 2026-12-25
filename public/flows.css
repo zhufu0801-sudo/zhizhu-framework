@@ -1,0 +1,21 @@
+.flows .spacer { flex: 1; }
+.flows .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.flows .row > select, .flows .row > input { width: auto; flex: 1 1 150px; min-width: 0; }
+.flows .templates { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0 18px; }
+.flows .template { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 12px 14px; border-radius: 12px; height: auto; white-space: normal; }
+.flows .flow-list { list-style: none; padding: 0; margin: 0; }
+.flows .flow-list li { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line-soft, #eee); }
+.flows .flow-list li > button { flex: 0 0 auto; white-space: nowrap; }
+.flows .small { font-size: 12px; }
+.flows .step { border: 1px solid var(--line-soft, #e5e5ea); border-radius: 12px; padding: 10px 14px; margin: 10px 0; background: var(--surface, #fff); position: relative; }
+.flows .step + .step::before { content: '↓'; position: absolute; top: -17px; left: 22px; color: var(--muted, #888); }
+.flows .step-head { margin: 0 0 6px; }
+.flows .editor { border: 1px solid var(--accent, #2563eb); }
+.flows .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 14px; }
+.flows label.check.inline { display: inline-flex; gap: 6px; align-items: center; margin-right: 12px; }
+.flows code { background: rgba(0, 0, 0, .05); padding: 1px 5px; border-radius: 5px; }
+.flows .run summary { cursor: pointer; padding: 6px 0; }
+.flows .run ol { margin: 4px 0 10px; }
+.flows .run li.failed { color: #c0392b; }
+.flows .run li.stopped { color: #a15c00; }
+.flows .run ul.log { list-style: none; padding-left: 0; margin: 4px 0 10px; }

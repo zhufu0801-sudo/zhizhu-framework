@@ -1,0 +1,21 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import { harness } from './helpers/agent.mjs';
+import { addCompany } from '../scripts/add-company.mjs';
+import fs from 'node:fs'; import path from 'node:path';
+const DIR = (h) => (fs.existsSync(path.join(h.dir, 'zhizhu.sqlite')) ? h.dir : fs.readdirSync(h.dir, { recursive: true }).map((f) => path.join(h.dir, String(f))).filter((f) => f.endsWith('zhizhu.sqlite')).map((f) => path.dirname(f))[0]);
+test('服务器本机加第二家公司：运行中就能用，原账号当管理员，两家互相看不到；账号不存在或重名时不改数据', async (t) => {
+  const h = await harness(t, { grounded: false });
+  const made = addCompany(DIR(h), ' OWNER@agent.test ', '第二会社');
+  const list = (await h.call('owner', '/me')).workspaces;
+  assert.equal(list.length, 2);
+  assert.equal(list.find((w) => w.id === made.id).name, '第二会社');
+  const base = '/workspaces/' + made.id;
+  assert.deepEqual(await h.call('owner', base + '/assistants'), []);
+  assert.equal(typeof (await h.call('owner', base + '/invites', 'POST', { role: 'member' })).token, 'string');
+  await h.call('member', base + '/assistants', 'GET', undefined, 403);
+  const count = () => h.db().prepare('SELECT COUNT(*) n FROM tenants').get().n, before = count();
+  assert.throws(() => addCompany(DIR(h), 'owner@agent.test', '第二会社'), /同名/);
+  assert.throws(() => addCompany(DIR(h), 'nobody@agent.test', 'x'), /没有这个账号/);
+  assert.throws(() => addCompany(DIR(h), 'owner@agent.test', ''), /必须指定/);
+  assert.equal(count(), before);
+});

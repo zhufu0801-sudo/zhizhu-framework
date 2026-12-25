@@ -1,0 +1,34 @@
+.finance.content { max-width: 1180px; }
+.finance .figures { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 18px 0 24px; }
+.finance .figure { background: var(--surface); border-radius: 12px; padding: 14px 18px; }
+.finance .figure b { display: block; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.finance .figure span { font-size: 12.5px; color: var(--muted); }
+.finance .figure.bad b { color: #d70015; }
+.finance .figure.warn b { color: #c93400; }
+.finance .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 0 0 6px; }
+.finance .toolbar label { margin: 0; }
+.finance .toolbar input[type="month"] { width: auto; }
+.finance .segmented { display: inline-flex; background: var(--fill); border-radius: 9px; padding: 2px; gap: 2px; }
+.finance .segmented label { margin: 0; display: block; }
+.finance .segmented input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.finance .segmented span { display: block; padding: 5px 16px; border-radius: 7px; font-size: 13px; font-weight: 500; cursor: pointer; }
+.finance .segmented input:checked + span { background: var(--surface); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.04); }
+.finance .segmented input:focus-visible + span { outline: 3px solid var(--accent-ring); }
+.finance .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 16px; }
+.finance td.num, .finance th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.finance .pill { display: inline-block; font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: var(--fill); color: var(--muted); }
+.finance .pill.income { background: var(--good-bg); color: var(--good); }
+.finance .pill.expense { background: #fdecee; color: #b0001a; }
+.finance .pill.warn { background: #fff4e5; color: #8a4a00; }
+.finance .accounts { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.finance .account { background: var(--paper); border-radius: 10px; padding: 12px 14px; }
+.finance .account b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) {
+  .finance .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .finance .grid3 { grid-template-columns: minmax(0, 1fr); }
+}
+
+.finance .tax-fields, .finance .tax-settings { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 10px 0; }
+.finance .tax-fields legend, .finance .tax-settings legend { padding: 0 6px; color: var(--muted, #666); }
+.finance .tax-problems, .finance .tax-dates { margin: 6px 0 12px; padding-left: 18px; line-height: 1.7; }
+.finance .small { font-size: 12px; }

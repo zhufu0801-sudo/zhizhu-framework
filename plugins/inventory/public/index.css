@@ -1,0 +1,55 @@
+.inventory.content { max-width: 1180px; }
+.inventory .figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 18px 0 24px; }
+.inventory .figure { background: var(--surface); border-radius: 12px; padding: 14px 18px; }
+.inventory .figure b { display: block; font-size: 26px; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.inventory .figure span { font-size: 12.5px; color: var(--muted); }
+.inventory .figure.warn b { color: #c93400; }
+.inventory .segmented { display: inline-flex; background: var(--fill); border-radius: 9px; padding: 2px; gap: 2px; margin: 0 0 18px; }
+.inventory .segmented button { background: transparent; border-radius: 7px; padding: 5px 16px; min-height: 0; font-size: 13px; }
+.inventory .segmented button[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.04); }
+.inventory .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+.inventory .toolbar input[type="search"] { max-width: 320px; }
+.inventory td.num, .inventory th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.inventory tr.low td { background: #fff4e5; }
+.inventory tr.inactive td { color: var(--faint); }
+.inventory .pill { display: inline-block; font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: var(--fill); color: var(--muted); }
+.inventory .pill.in { background: var(--good-bg); color: var(--good); }
+.inventory .pill.out { background: #fdecee; color: #b0001a; }
+.inventory .pill.warn { background: #fff4e5; color: #8a4a00; }
+.inventory .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 16px; }
+.inventory .line { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px; align-items: end; }
+.inventory .line label { margin: 6px 0; }
+.inventory .order h3 { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.inventory button.link { background: none; border: 0; padding: 0; min-height: 0; color: var(--accent); font-weight: 500; white-space: nowrap; }
+.inventory .edit-dialog { border: 0; border-radius: 14px; padding: 20px 22px; width: min(720px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); overflow: auto; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2); }
+.inventory .edit-dialog::backdrop { background: rgba(0, 0, 0, 0.3); }
+.inventory .edit-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+.inventory .dialog-error { color: #b0001a; margin: 8px 0 0; }
+.inventory .edit-head h2 { margin: 0; font-size: 18px; }
+.inventory .edit-head .close { background: var(--fill); border: 0; border-radius: 50%; width: 32px; height: 32px; min-height: 0; padding: 0; font-size: 20px; line-height: 1; color: var(--muted); }
+.inventory td.num, .inventory td:first-child { white-space: nowrap; }
+@media (max-width: 760px) {
+  .inventory .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .inventory .grid3, .inventory .line { grid-template-columns: minmax(0, 1fr); }
+}
+.inventory .definition { font-size: 12.5px; color: var(--muted); margin: 10px 14px 12px; line-height: 1.5; }
+.inventory .bom-result { margin-top: 14px; }
+.inventory .bom-tree { list-style: none; padding-left: 16px; margin: 6px 0; font-size: 13.5px; }
+.inventory .bom-tree li { margin: 3px 0; }
+.inventory .bom-tree .bom-tree { border-left: 1px solid var(--line, #e5e7eb); }
+.inventory .ok-line { color: #1a7f37; font-weight: 600; }
+.inventory article.bom details { margin: 6px 0; }
+.inventory article.bom summary { cursor: pointer; line-height: 1.7; }
+.inventory .link.danger { color: #c62828; }
+.inventory .empty { color: var(--muted); padding: 12px 0; }
+/* 2B: the shortage columns matter most, so on a phone the part name wraps instead of pushing them off screen. */
+@media (max-width: 600px) {
+  .inventory .bom-result table { font-size: 12.5px; }
+  .inventory .bom-result td:first-child { white-space: normal; min-width: 7em; }
+  .inventory .bom-result th, .inventory .bom-result td { padding-left: 5px; padding-right: 5px; }
+}
+@media (max-width: 600px) { .inventory .bom-result .code { display: block; font-weight: 600; } }
+.inventory .warn-line { color: #8a5300; background: #fff7e6; border-radius: 10px; padding: 8px 10px; font-size: 13.5px; }
+.inventory details.partial { margin: 6px 0 10px; }
+.inventory details.partial form { display: grid; gap: 8px; margin-top: 8px; }
+.inventory details.partial label { display: grid; gap: 4px; }

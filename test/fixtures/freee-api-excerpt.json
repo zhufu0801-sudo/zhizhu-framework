@@ -1,0 +1,546 @@
+{
+ "source": "https://github.com/freee/freee-api-schema v2020_06_15/open-api-3/api-schema.json (commit 0f61528, 2026-11-27)",
+ "license": "MIT License. Copyright (c) 2019 freee K.K. Only parameter and field names are excerpted here, for contract tests.",
+ "licenseText": "The MIT License (MIT)\n\nCopyright (c) 2019 freee K.K.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+ "paths": {
+  "/api/1/deals": {
+   "params": {
+    "company_id": {
+     "in": "query",
+     "required": true
+    },
+    "partner_id": {
+     "in": "query"
+    },
+    "account_item_id": {
+     "in": "query"
+    },
+    "partner_code": {
+     "in": "query"
+    },
+    "status": {
+     "in": "query",
+     "enum": [
+      "unsettled",
+      "settled"
+     ]
+    },
+    "type": {
+     "in": "query",
+     "enum": [
+      "income",
+      "expense"
+     ]
+    },
+    "start_issue_date": {
+     "in": "query"
+    },
+    "end_issue_date": {
+     "in": "query"
+    },
+    "start_due_date": {
+     "in": "query"
+    },
+    "end_due_date": {
+     "in": "query"
+    },
+    "start_renew_date": {
+     "in": "query"
+    },
+    "end_renew_date": {
+     "in": "query"
+    },
+    "min_due_amount": {
+     "in": "query"
+    },
+    "offset": {
+     "in": "query"
+    },
+    "limit": {
+     "in": "query",
+     "maximum": 100
+    },
+    "accruals": {
+     "in": "query",
+     "enum": [
+      "without",
+      "with"
+     ]
+    }
+   },
+   "fields": {
+    "deals": [
+     "accruals",
+     "amount",
+     "company_id",
+     "deal_origin_name",
+     "details",
+     "due_amount",
+     "due_date",
+     "id",
+     "issue_date",
+     "partner_code",
+     "partner_id",
+     "payments",
+     "receipts",
+     "ref_number",
+     "renews",
+     "status",
+     "type"
+    ],
+    "meta": [
+     "total_count"
+    ],
+    "deals.details": [
+     "account_item_code",
+     "account_item_id",
+     "amount",
+     "description",
+     "entry_side",
+     "id",
+     "item_code",
+     "item_id",
+     "partner_code",
+     "partner_id",
+     "section_code",
+     "section_id",
+     "segment_1_tag_code",
+     "segment_1_tag_id",
+     "segment_2_tag_code",
+     "segment_2_tag_id",
+     "segment_3_tag_code",
+     "segment_3_tag_id",
+     "tag_ids",
+     "tax_code",
+     "vat"
+    ]
+   }
+  },
+  "/api/1/reports/trial_pl": {
+   "params": {
+    "company_id": {
+     "in": "query",
+     "required": true
+    },
+    "fiscal_year": {
+     "in": "query"
+    },
+    "start_month": {
+     "in": "query",
+     "maximum": 12
+    },
+    "end_month": {
+     "in": "query",
+     "maximum": 12
+    },
+    "start_date": {
+     "in": "query"
+    },
+    "end_date": {
+     "in": "query"
+    },
+    "account_item_display_type": {
+     "in": "query",
+     "enum": [
+      "account_item",
+      "group"
+     ]
+    },
+    "breakdown_display_type": {
+     "in": "query",
+     "enum": [
+      "partner",
+      "item",
+      "section",
+      "account_item",
+      "segment_1_tag",
+      "segment_2_tag",
+      "segment_3_tag"
+     ]
+    },
+    "partner_id": {
+     "in": "query"
+    },
+    "partner_code": {
+     "in": "query"
+    },
+    "item_id": {
+     "in": "query"
+    },
+    "section_id": {
+     "in": "query"
+    },
+    "adjustment": {
+     "in": "query",
+     "enum": [
+      "only",
+      "without"
+     ]
+    },
+    "cost_allocation": {
+     "in": "query",
+     "enum": [
+      "only",
+      "without"
+     ]
+    },
+    "approval_flow_status": {
+     "in": "query",
+     "enum": [
+      "without_in_progress",
+      "all"
+     ]
+    }
+   },
+   "fields": {
+    "trial_pl": [
+     "account_item_display_type",
+     "adjustment",
+     "approval_flow_status",
+     "balances",
+     "breakdown_display_type",
+     "company_id",
+     "cost_allocation",
+     "created_at",
+     "end_date",
+     "end_month",
+     "fiscal_year",
+     "item_id",
+     "partner_code",
+     "partner_id",
+     "section_id",
+     "start_date",
+     "start_month"
+    ],
+    "up_to_date_reasons": [
+     "code",
+     "message"
+    ],
+    "trial_pl.balances": [
+     "account_category_name",
+     "account_group_name",
+     "account_item_id",
+     "account_item_name",
+     "closing_balance",
+     "composition_ratio",
+     "credit_amount",
+     "debit_amount",
+     "hierarchy_level",
+     "items",
+     "opening_balance",
+     "parent_account_category_name",
+     "partners",
+     "sections",
+     "segment_1_tags",
+     "segment_2_tags",
+     "segment_3_tags",
+     "total_line"
+    ]
+   }
+  },
+  "/api/1/reports/trial_bs": {
+   "params": {
+    "company_id": {
+     "in": "query",
+     "required": true
+    },
+    "fiscal_year": {
+     "in": "query"
+    },
+    "start_month": {
+     "in": "query",
+     "maximum": 12
+    },
+    "end_month": {
+     "in": "query",
+     "maximum": 12
+    },
+    "start_date": {
+     "in": "query"
+    },
+    "end_date": {
+     "in": "query"
+    },
+    "account_item_display_type": {
+     "in": "query",
+     "enum": [
+      "account_item",
+      "group"
+     ]
+    },
+    "breakdown_display_type": {
+     "in": "query",
+     "enum": [
+      "partner",
+      "item",
+      "section",
+      "account_item",
+      "segment_1_tag",
+      "segment_2_tag",
+      "segment_3_tag"
+     ]
+    },
+    "partner_id": {
+     "in": "query"
+    },
+    "partner_code": {
+     "in": "query"
+    },
+    "item_id": {
+     "in": "query"
+    },
+    "section_id": {
+     "in": "query"
+    },
+    "adjustment": {
+     "in": "query",
+     "enum": [
+      "only",
+      "without"
+     ]
+    },
+    "approval_flow_status": {
+     "in": "query",
+     "enum": [
+      "without_in_progress",
+      "all"
+     ]
+    }
+   },
+   "fields": {
+    "trial_bs": [
+     "account_item_display_type",
+     "adjustment",
+     "approval_flow_status",
+     "balances",
+     "breakdown_display_type",
+     "company_id",
+     "created_at",
+     "end_date",
+     "end_month",
+     "fiscal_year",
+     "item_id",
+     "partner_code",
+     "partner_id",
+     "section_id",
+     "start_date",
+     "start_month"
+    ],
+    "up_to_date_reasons": [
+     "code",
+     "message"
+    ],
+    "trial_bs.balances": [
+     "account_category_name",
+     "account_group_name",
+     "account_item_id",
+     "account_item_name",
+     "closing_balance",
+     "composition_ratio",
+     "credit_amount",
+     "debit_amount",
+     "hierarchy_level",
+     "items",
+     "opening_balance",
+     "parent_account_category_name",
+     "partners",
+     "sections",
+     "segment_1_tags",
+     "segment_2_tags",
+     "segment_3_tags",
+     "total_line"
+    ]
+   }
+  },
+  "/api/1/partners": {
+   "params": {
+    "company_id": {
+     "in": "query",
+     "required": true
+    },
+    "start_update_date": {
+     "in": "query"
+    },
+    "end_update_date": {
+     "in": "query"
+    },
+    "offset": {
+     "in": "query"
+    },
+    "limit": {
+     "in": "query",
+     "maximum": 3000
+    },
+    "keyword": {
+     "in": "query"
+    }
+   },
+   "fields": {
+    "partners": [
+     "address_attributes",
+     "available",
+     "code",
+     "company_id",
+     "contact_name",
+     "country_code",
+     "default_title",
+     "email",
+     "id",
+     "invoice_registration_number",
+     "long_name",
+     "name",
+     "name_kana",
+     "org_code",
+     "partner_bank_account_attributes",
+     "partner_doc_setting_attributes",
+     "payer_walletable_id",
+     "phone",
+     "qualified_invoice_issuer",
+     "shortcut1",
+     "shortcut2",
+     "transfer_fee_handling_side",
+     "update_date"
+    ]
+   }
+  },
+  "/api/1/account_items": {
+   "params": {
+    "company_id": {
+     "in": "query",
+     "required": true
+    },
+    "base_date": {
+     "in": "query"
+    },
+    "start_update_date": {
+     "in": "query"
+    },
+    "end_update_date": {
+     "in": "query"
+    },
+    "keyword": {
+     "in": "query"
+    }
+   },
+   "fields": {
+    "account_items": [
+     "account_category",
+     "account_category_id",
+     "available",
+     "categories",
+     "code",
+     "corresponding_expense_id",
+     "corresponding_expense_name",
+     "corresponding_income_id",
+     "corresponding_income_name",
+     "default_tax_code",
+     "group_id",
+     "group_name",
+     "id",
+     "name",
+     "shortcut",
+     "shortcut_num",
+     "tax_code",
+     "update_date",
+     "walletable_id"
+    ]
+   }
+  },
+  "/api/1/companies/{id}": {
+   "params": {
+    "id": {
+     "in": "path",
+     "required": true
+    },
+    "details": {
+     "in": "query",
+     "enum": [
+      true
+     ]
+    },
+    "account_items": {
+     "in": "query",
+     "enum": [
+      true
+     ]
+    },
+    "taxes": {
+     "in": "query",
+     "enum": [
+      true
+     ]
+    },
+    "items": {
+     "in": "query",
+     "enum": [
+      true
+     ]
+    },
+    "partners": {
+     "in": "query",
+     "enum": [
+      true
+     ]
+    },
+    "sections": {
+     "in": "query",
+     "enum": [
+      true
+     ]
+    },
+    "tags": {
+     "in": "query",
+     "enum": [
+      true
+     ]
+    },
+    "walletables": {
+     "in": "query",
+     "enum": [
+      true
+     ]
+    }
+   },
+   "fields": {
+    "company": [
+     "account_items",
+     "amount_fraction",
+     "company_number",
+     "contact_name",
+     "corporate_number",
+     "default_wallet_account_id",
+     "display_name",
+     "fax",
+     "fiscal_years",
+     "head_count",
+     "id",
+     "industry_class",
+     "industry_code",
+     "invoice_layout",
+     "items",
+     "minus_format",
+     "name",
+     "name_kana",
+     "org_code",
+     "partners",
+     "phone1",
+     "phone2",
+     "prefecture_code",
+     "private_settlement",
+     "role",
+     "sections",
+     "street_name1",
+     "street_name2",
+     "tags",
+     "tax_at_source_calc_type",
+     "tax_codes",
+     "txn_number_format",
+     "use_partner_code",
+     "walletables",
+     "workflow_setting",
+     "zipcode"
+    ]
+   }
+  }
+ }
+}

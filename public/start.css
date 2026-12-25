@@ -1,0 +1,126 @@
+/* Start in three steps (/start) and the setup status (/status). Built on portal.css. */
+.start, .status { max-width: 820px; }
+.start .intro, .status .intro { margin-bottom: 28px; }
+.start .intro h1, .status .intro h1 { font-size: 32px; letter-spacing: -0.02em; margin-bottom: 8px; }
+.small { font-size: 12.5px; }
+.start .tenant, .status .tenant { max-width: 320px; }
+
+/* Progress: three named segments that fill as the steps are done. */
+.progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 18px; }
+.progress span { font-size: 12.5px; color: var(--faint); padding-top: 9px; border-top: 3px solid var(--fill); transition: border-color .3s, color .3s; }
+.progress span.done { border-top-color: var(--good); color: var(--muted); }
+.progress span.now { border-top-color: var(--accent); color: var(--ink); font-weight: 600; }
+
+/* A step: a numbered card; only the open one shows its form. */
+.step-card { background: var(--surface); border-radius: 16px; margin-bottom: 12px; padding: 18px 22px; transition: box-shadow .2s; }
+.step-card.open { box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 28px rgba(0,0,0,.06); padding-bottom: 24px; }
+.step-head { display: flex; align-items: center; gap: 14px; }
+.step-title { flex: 1; min-width: 0; }
+.step-title h2 { font-size: 17px; margin: 0; }
+.step-title p { margin: 2px 0 0; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.step-mark { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 600; background: var(--fill); color: var(--muted); }
+.step-card.open .step-mark { background: var(--accent); color: #fff; }
+.step-card.done:not(.open) .step-mark { background: var(--good-bg); color: var(--good); }
+.step-body { margin: 18px 0 0 42px; }
+@media (max-width: 640px) { .step-body { margin-left: 0; } .start .intro h1, .status .intro h1 { font-size: 26px; } }
+
+/* Choices: one card per service or industry; the chosen one is outlined. */
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 6px 0 4px; }
+label.choice { position: relative; display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--line-soft); background: var(--surface); cursor: pointer; font-weight: 400; transition: border-color .15s, background .15s; }
+label.choice:hover { border-color: var(--line); }
+label.choice.on { border-color: var(--accent); background: var(--accent-soft); }
+label.choice input { position: absolute; opacity: 0; pointer-events: none; }
+label.choice:focus-within { box-shadow: 0 0 0 3.5px var(--accent-ring); }
+label.choice b { font-size: 14.5px; }
+label.choice .muted { font-size: 12.5px; line-height: 1.5; }
+.tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: var(--accent); color: #fff; vertical-align: 1px; margin-left: 4px; }
+.tag.good { background: var(--good-bg); color: var(--good); }
+label.check.consent { align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: var(--paper); margin: 14px 0; line-height: 1.5; }
+label.check.consent input { margin-top: 3px; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+.actions a.small { margin-left: auto; }
+button.ghost, a.button.ghost { background: transparent; color: var(--accent); }
+button.ghost:hover, a.button.ghost:hover { background: var(--accent-soft); }
+a.button { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px; background: var(--fill); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; }
+a.button:hover { background: var(--fill-hover); text-decoration: none; }
+a.button.primary { background: var(--accent); color: #fff; }
+a.button.primary:hover { background: var(--accent-hover); }
+.finish { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line-soft); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+button.chip { height: 30px; padding: 0 12px; font-size: 13px; }
+.note { padding: 10px 14px; border-radius: 10px; background: var(--paper); font-size: 13.5px; margin: 12px 0 4px; }
+.note.good { background: var(--good-bg); color: var(--good); }
+.note.bad { background: var(--bad-bg); color: var(--bad); }
+.note a { color: inherit; text-decoration: underline; }
+
+ul.result { list-style: none; padding: 0; margin: 14px 0 0; font-size: 13.5px; }
+ul.result li { padding: 5px 0; border-top: 1px solid var(--line-soft); }
+ul.result li.failed { color: var(--bad); }
+ul.result li.skipped { color: var(--muted); }
+
+.box { border: 1px solid var(--line-soft); border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; }
+.box h3 { font-size: 15px; margin: 0 0 6px; }
+.step-body form h3 { font-size: 15px; margin: 4px 0 6px; }
+.box p { margin: 4px 0; }
+.box textarea { width: 100%; resize: vertical; }
+ul.links { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 4px; }
+ul.links .kind { display: inline-block; min-width: 64px; font-size: 12px; color: var(--muted); }
+.draft { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: var(--paper); }
+.draft h4 { margin: 0 0 6px; font-size: 13px; color: var(--muted); font-weight: 600; }
+.draft-item { padding: 8px 0; border-top: 1px solid var(--line-soft); }
+.draft-item:first-of-type { border-top: 0; }
+.draft ol { margin: 4px 0 0; padding-left: 20px; }
+
+/* Setup status: one row per area, problems first. */
+.issues { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 8px; }
+.issues li { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; background: var(--surface); border-left: 4px solid var(--line); }
+.issues li.bad { border-left-color: var(--bad); }
+.issues li.warn { border-left-color: #c77700; }
+.issues li.info { border-left-color: var(--accent-line); }
+.issues li > div { flex: 1; min-width: 0; }
+.issues li p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+.issues .ok-all { border-left-color: var(--good); }
+.areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.area { background: var(--surface); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink); }
+a.area:hover { text-decoration: none; box-shadow: 0 0 0 1.5px var(--line); }
+.area .label { font-size: 12.5px; color: var(--muted); }
+.area .value { font-size: 15px; font-weight: 600; }
+.area .detail { font-size: 12.5px; color: var(--muted); }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: var(--line); }
+.dot.good { background: var(--good); } .dot.warn { background: #c77700; } .dot.bad { background: var(--bad); }
+.status h2.section { font-size: 15px; color: var(--muted); font-weight: 600; margin: 26px 0 10px; }
+/* Results dashboard: period switch, section headings, questions per day. */
+.status .period { display: flex; gap: 6px; margin-top: 10px; }
+.status .period .pill { border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; background: transparent; color: var(--muted); cursor: pointer; }
+.status .period .pill.on { background: var(--surface); color: var(--ink); font-weight: 600; }
+.status h2.section { font-size: 15px; margin: 22px 0 10px; }
+.day-chart { margin: 12px 0 0; background: var(--surface); border-radius: 14px; padding: 14px 16px 10px; }
+.day-chart svg { width: 100%; height: 110px; display: block; }
+.day-chart .bar-staff { fill: var(--accent, #2f6fde); }
+.day-chart .bar-test { fill: var(--accent-line, #b8cdf3); }
+.day-chart .key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 4px 0 8px; vertical-align: -1px; }
+.day-chart .key.staff { background: var(--accent, #2f6fde); }
+.day-chart .key.test { background: var(--accent-line, #b8cdf3); }
+/* F2 + F3 on the results page: questions not answered, the baseline form and the before/after cards. */
+.status h3.sub { font-size: 15px; margin: 18px 0 6px; }
+.status ol.gaps { margin: 0; padding-left: 22px; }
+.status ol.gaps li { padding: 5px 0; border-bottom: 1px solid var(--line, #e5e5ea); }
+.status ol.gaps li span:first-child { margin-right: 8px; }
+.status form.baseline { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 10px 14px; align-items: end; background: var(--surface); border-radius: 14px; padding: 14px 16px; }
+.status form.baseline .check, .status form.baseline button, .status form.baseline > span { grid-column: 1 / -1; justify-self: start; }
+.status .cmp-card { background: var(--surface); border-radius: 14px; padding: 14px 16px; margin: 10px 0; }
+.status .cmp-card h3 { font-size: 15px; margin: 0 0 8px; }
+.status .cmp-figures { display: flex; gap: 28px; margin-bottom: 8px; }
+.status .cmp-figures > div { display: flex; flex-direction: column; gap: 2px; }
+.status .cmp-figures b { font-size: 22px; font-variant-numeric: tabular-nums; }
+.status .cmp { margin: 6px 0; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.status .cmp span { background: var(--fill, #f2f2f7); border-radius: 8px; padding: 2px 8px; font-size: 13px; }
+.status .cmp.good strong { color: #1a7f37; } .status .cmp.bad strong { color: #c62828; } .status .cmp.warn strong { color: #a15c00; }
+@media (max-width: 600px) { .status form.baseline { grid-template-columns: minmax(0, 1fr); } }
+.status ol.gaps li { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.status ol.gaps .link { background: none; border: 0; color: var(--accent); padding: 0; min-height: 0; cursor: pointer; font-size: 13px; }
+.status ol.gaps .tag { font-size: 12px; color: #1a7f37; }
+.status ul.caps { list-style: none; padding: 0; margin: 0; }
+.status ul.caps li { padding: 8px 0; border-bottom: 1px solid var(--line, #e5e5ea); }

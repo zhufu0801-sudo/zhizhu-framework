@@ -1,0 +1,39 @@
+{
+  "manifest": 1,
+  "name": "dashboard",
+  "version": "1.0.0",
+  "engine": ">=0.32.0 <1.0.0",
+  "type": "feature",
+  "license": "AGPL-3.0-only",
+  "defaultEnabled": false,
+  "title": {
+    "zh-CN": "经营看板",
+    "ja": "経営ダッシュボード",
+    "en": "Business dashboard"
+  },
+  "description": {
+    "zh-CN": "把进销存、记账、审批和员工提问的关键数字放在一页上，并可按数据表画图；每天定时把这些数字作为简报发到管理员的企业微信、钉钉或公司群，不消耗模型额度。",
+    "ja": "在庫・記帳・承認・質問数などの主要な数字を 1 ページにまとめ、データ表からグラフも作れます。毎日決まった時刻に要約を管理者のチャットアプリや会社グループへ送ります（モデルは使いません）。",
+    "en": "Key figures from stock, bookkeeping, approvals and employee questions on one page, plus charts over data tables; a daily brief of these figures goes to administrators' chat apps or a company group at a set time, without using the model."
+  },
+  "resources": [
+    "dashboard"
+  ],
+  "assets": [
+    "index.html",
+    "index.js",
+    "index.css"
+  ],
+  "pages": [
+    {
+      "asset": "index.html",
+      "audience": "member",
+      "title": {
+        "zh-CN": "经营看板",
+        "ja": "経営ダッシュボード",
+        "en": "Dashboard"
+      }
+    }
+  ],
+  "schemaVersion": 1
+}

@@ -1,0 +1,66 @@
+{
+  "manifest": 1,
+  "name": "slack",
+  "version": "1.0.0",
+  "engine": ">=0.33.0 <1.0.0",
+  "type": "channel",
+  "license": "AGPL-3.0-only",
+  "defaultEnabled": false,
+  "title": {
+    "zh-CN": "Slack",
+    "ja": "Slack",
+    "en": "Slack"
+  },
+  "description": {
+    "zh-CN": "员工在 Slack 里私信助手应用，或在频道里 @ 它提问；定时任务结果、审批和告警私信给员工。使用 Slack 的 Socket Mode，由知筑主动连出去，不需要公网地址。",
+    "ja": "従業員が Slack でアシスタントのアプリに DM するか、チャンネルでメンションして質問します。定期タスクの結果・承認・アラートは DM で届きます。Slack の Socket Mode で知筑から接続するため、公開アドレスは不要です。",
+    "en": "Employees DM the assistant app in Slack or mention it in a channel; task results, approvals and alerts arrive as DMs. Uses Slack Socket Mode, so 知筑 connects out and needs no public address."
+  },
+  "credentials": [
+    {
+      "key": "appToken",
+      "type": "secret",
+      "required": true,
+      "label": {
+        "zh-CN": "App-Level Token（xapp-…）",
+        "ja": "App-Level Token（xapp-…）",
+        "en": "App-level token (xapp-…)"
+      },
+      "help": {
+        "zh-CN": "api.slack.com/apps → 你的应用 → Socket Mode 打开 → 生成带 connections:write 的 App-Level Token。",
+        "ja": "api.slack.com/apps → アプリ → Socket Mode を有効化 → connections:write 付きの App-Level Token を発行。",
+        "en": "api.slack.com/apps → your app → enable Socket Mode → create an app-level token with connections:write."
+      }
+    },
+    {
+      "key": "botToken",
+      "type": "secret",
+      "required": true,
+      "label": {
+        "zh-CN": "Bot User OAuth Token（xoxb-…）",
+        "ja": "Bot User OAuth Token（xoxb-…）",
+        "en": "Bot user OAuth token (xoxb-…)"
+      },
+      "help": {
+        "zh-CN": "OAuth & Permissions → Bot Token Scopes 加 chat:write、im:history、im:write、app_mentions:read；Event Subscriptions 订阅 message.im 和 app_mention；App Home 里打开 Messages Tab。安装到工作区后复制这里的令牌。",
+        "ja": "OAuth & Permissions → Bot Token Scopes に chat:write・im:history・im:write・app_mentions:read を追加。Event Subscriptions で message.im と app_mention を購読し、App Home の Messages Tab を有効化。ワークスペースにインストール後、このトークンを貼り付けます。",
+        "en": "OAuth & Permissions → add bot scopes chat:write, im:history, im:write, app_mentions:read; subscribe to message.im and app_mention; enable the Messages tab in App Home. Install to the workspace and paste the token."
+      }
+    },
+    {
+      "key": "groupChannel",
+      "type": "text",
+      "required": false,
+      "label": {
+        "zh-CN": "推送用的频道 ID（可不填）",
+        "ja": "通知先チャンネル ID（任意）",
+        "en": "Channel ID for pushes (optional)"
+      },
+      "help": {
+        "zh-CN": "频道详情最下方的 ID（C 开头）。要先把应用加进这个频道。",
+        "ja": "チャンネル詳細の一番下にある ID（C で始まる）。アプリをチャンネルに追加しておきます。",
+        "en": "The ID at the bottom of the channel details (starts with C). Add the app to the channel first."
+      }
+    }
+  ]
+}

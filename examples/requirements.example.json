@@ -1,0 +1,1 @@
+{"schemaVersion":1,"name":"员工知识助手","templateId":"employee","language":"zh-CN","audience":"公司员工","mission":"依据授权制度回答问题；缺少依据时联系行政人员。","materials":["员工手册","报销制度"],"tests":[{"question":"报销需要准备什么？","expected":"发票|申请单"}]}

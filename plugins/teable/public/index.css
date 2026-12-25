@@ -1,0 +1,21 @@
+/* Teable shown inside the page: the frame takes what is left of the window under the two bars. */
+main.teable-embed { display: flex; flex-direction: column; gap: 10px; padding: 12px 20px 16px; height: calc(100dvh - 118px); min-height: 420px; box-sizing: border-box; }
+main.teable-embed .teable-bar { justify-content: flex-end; }
+main.teable-embed .teable-bar .muted { margin-right: auto; }
+main.teable-embed iframe { flex: 1; width: 100%; border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 12px; background: #fff; }
+/* Settings of what runs on a timer. */
+#auto-dialog { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; border: 0; border-radius: 16px; padding: 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25); }
+#auto-dialog::backdrop { background: rgba(0, 0, 0, 0.35); }
+#auto-dialog h3 { margin: 18px 0 6px; font-size: 1rem; }
+#auto-dialog label { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+#auto-dialog label.check.inline { display: inline-flex; margin: 4px 12px 4px 0; }
+#auto-dialog select { width: auto; }
+#auto-dialog .small { font-size: 0.86rem; }
+#auto-dialog .spacer { flex: 1; }
+/* On a phone the frame gets nearly the whole screen: the hint goes, the buttons wrap. */
+@media (max-width: 899px) {
+  main.teable-embed { padding: 8px 8px 10px; gap: 8px; height: calc(100dvh - 104px); min-height: 360px; }
+  main.teable-embed .teable-bar { flex-wrap: wrap; justify-content: flex-start; gap: 6px; }
+  main.teable-embed .teable-bar .muted { display: none; }
+  main.teable-embed iframe { border-radius: 8px; }
+}
