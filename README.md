@@ -42,3 +42,9 @@ npm test
 
 - 写插件：[插件开发指南](docs/PLUGIN-DEVELOPMENT.md)
 - 装行业扩展包：放进 `packs/`，见 [扩展包热插拔](docs/HOT-PLUG.md)
+
+## 许可证
+
+[GPL-3.0](LICENSE)。可以使用、修改和商用；把修改版发给别人时，要同样按 GPL-3.0 公开源代码。
+
+第三方组件按各自的许可证：依赖见 `package-lock.json`，ZXing（Apache-2.0）见 `plugins/erp/LICENSE-zxing.txt`。
