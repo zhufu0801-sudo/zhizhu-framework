@@ -40,7 +40,7 @@ export function readEnv(text) {
 }
 // The file placed in the Windows Startup folder: starts 知筑 minimised in its own window.
 export function startupFile(project) {
-  return ['@echo off', 'rem Starts 知筑 when this Windows user signs in. Delete this file to stop that.', 'start "zhizhu" /min cmd /c "' + path.join(project, 'start.cmd') + '"', ''].join('\r\n');
+  return ['@echo off', 'rem Starts 知筑 when this Windows user signs in. Delete this file to stop that.', 'set ZHIZHU_NO_OPEN=1', 'start "zhizhu" /min cmd /c "' + path.join(project, 'start.cmd') + '"', ''].join('\r\n');
 }
 export const startupPath = (appData = process.env.APPDATA || '') => path.join(appData, 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Startup', 'zhizhu-start.cmd');
 export function checkOrigin(value) {
