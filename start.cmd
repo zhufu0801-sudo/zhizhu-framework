@@ -1,15 +1,23 @@
 @echo off
 setlocal
 cd /d "%~dp0"
+if not exist "server.mjs" (
+  echo Please extract the zip file first, then run start.cmd again.
+  pause
+  exit /b 1
+)
+rem The browser opens by itself, except when Windows sign-in started this.
+set "OPEN=--open"
+if defined ZHIZHU_NO_OPEN set "OPEN="
 if exist "runtime\node.exe" (
-  echo Open http://127.0.0.1:4321/setup after startup for first-time setup.
+  echo Your browser opens by itself. Keep this window open. Press Ctrl+C to stop.
   "runtime\node.exe" --env-file-if-exists=.env scripts\preflight.mjs
   if errorlevel 1 (
-    echo Preflight failed. Check .env and docs\COMPANY-OPERATIONS.md.
+    echo Preflight failed. Check .env against .env.example.
     pause
     exit /b 1
   )
-  "runtime\node.exe" --env-file-if-exists=.env server.mjs
+  "runtime\node.exe" --env-file-if-exists=.env server.mjs %OPEN%
   pause
   exit /b
 )
@@ -35,14 +43,14 @@ if not exist "node_modules\mammoth\package.json" (
   )
 )
 echo.
-echo Open http://127.0.0.1:4321/setup in your browser after the server starts.
+echo Your browser opens by itself after the server starts.
 echo Keep this window open. Press Ctrl+C to stop the local service.
 echo.
 node --env-file-if-exists=.env scripts/preflight.mjs
 if errorlevel 1 (
-  echo Preflight failed. Check .env and docs\COMPANY-OPERATIONS.md.
+  echo Preflight failed. Check .env against .env.example.
   pause
   exit /b 1
 )
-node --env-file-if-exists=.env server.mjs
+node --env-file-if-exists=.env server.mjs %OPEN%
 pause
