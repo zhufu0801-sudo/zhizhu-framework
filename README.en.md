@@ -49,6 +49,28 @@ Open http://127.0.0.1:4321/setup and create the first administrator. Model API k
 
 Search the [Issues](https://github.com/zhufu0801-sudo/zhizhu-framework/issues?q=is%3Aissue) first. If it is not there, open a new one and say what happened, how to reproduce it and what computer you use. Leave out customer names, phone numbers and keys.
 
+## Questions and answers
+
+### How is it different from a chat AI such as ChatGPT?
+
+Zhizhu runs on your own computer or server and answers from your company’s documents and data, with sources. People only get answers from what they are allowed to see, and a person approves any change to data.
+
+### Do company documents leave the company?
+
+With a local model, questions and documents stay on your machine. With a cloud model, the question and the passages used to answer it go to the provider you chose. You can route them through [AI Privacy Shield](https://github.com/zhufu0801-sudo/ai-privacy-shield-framework) to replace sensitive items first, though it cannot promise to catch everything.
+
+### Which AI models can it use?
+
+Ollama on your own machine, and cloud services with an OpenAI-compatible API (Chat Completions or Responses), such as DeepSeek. To look up business data, the model must support tool calling.
+
+### Which files can the document folders read?
+
+txt, md, csv, json, pdf, docx and xlsx, plus png and jpg when that option is on. PowerPoint files are not supported yet.
+
+### Is it free, and can I use it commercially?
+
+Yes to both. The license is GPL-3.0: if you give a modified version to others, you must publish its source too. Cloud model providers charge separately.
+
 ## License
 
 [GPL-3.0](LICENSE). You may use, modify and sell it. If you distribute a modified version, publish its source under GPL-3.0 too.
