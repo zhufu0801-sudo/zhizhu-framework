@@ -6,6 +6,12 @@
 
 ![知筑のデータ表の画面（架空のデータ）](docs/screenshot.png)
 
+## まずブラウザーで試す
+
+**[体験版を開く](https://app.zhizhuai.top:8715/try?lang=ja)**：登録もインストールも要りません。中の会社やデータは架空で、一人ずつ分かれています。AI は1人1日5回までです。実在の会社名や個人情報は入力しないでください。
+
+体験版は別に用意したもので、機能と内容はこのリポジトリより多くなっています。紹介と必要な機器は[こちら](https://try.zhizhuai.top/products/ja/zhizhu.html)をご覧ください。
+
 ## ダウンロードして使う（Windows）
 
 1. **[zhizhu-windows.zip](https://github.com/zhufu0801-sudo/zhizhu-framework/releases/latest/download/zhizhu-windows.zip)** をダウンロードし、右クリックして「すべて展開」を選びます。
