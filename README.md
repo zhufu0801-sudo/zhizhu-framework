@@ -6,6 +6,12 @@
 
 ![知筑的数据表页面（虚构数据）](docs/screenshot.png)
 
+## 先在网页里试试
+
+**[打开试用版](https://app.zhizhuai.top:8715/try?lang=zh)**：不用注册，也不用安装。里面的公司和数据都是虚构的，每个人用自己的一份，AI 每人每天 5 次。请不要填写真实的公司名和个人信息。
+
+试用版是另外做的，功能和内容比这个仓库多。介绍和设备要求见[这一页](https://try.zhizhuai.top/products/zh/zhizhu.html)。
+
 ## 下载就能用（Windows）
 
 1. 下载 **[zhizhu-windows.zip](https://github.com/zhufu0801-sudo/zhizhu-framework/releases/latest/download/zhizhu-windows.zip)**，右键点它，选「全部解压缩」。

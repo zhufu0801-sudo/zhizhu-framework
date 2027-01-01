@@ -6,6 +6,12 @@ An AI assistant for use inside a company. It connects company documents and busi
 
 ![Data table page (fictional data)](docs/screenshot.png)
 
+## Try it in your browser first
+
+**[Open the free trial](https://app.zhizhuai.top:8715/try?lang=en)**: no sign-up, nothing to install. Companies and data are fictional, everyone gets their own copy, and AI is limited to 5 uses a day per person. Please do not enter real company names or personal information.
+
+The trial is a separate version with more features and content than this repository. See [this page](https://try.zhizhuai.top/products/en/zhizhu.html) for an introduction and device requirements.
+
 ## Download and run (Windows)
 
 1. Download **[zhizhu-windows.zip](https://github.com/zhufu0801-sudo/zhizhu-framework/releases/latest/download/zhizhu-windows.zip)**, right-click it and choose "Extract All".
